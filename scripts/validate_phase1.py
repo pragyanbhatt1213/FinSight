@@ -1,8 +1,3 @@
-"""
-Task 4 – Phase 1 Validation Script
-Validates financial_metrics.csv and config/report_sections.yaml,
-then prints a clean summary table.
-"""
 
 import csv
 import sys
@@ -34,9 +29,6 @@ DISPLAY_METRICS = [
     ("operating_cash_flow",     "CFO"),
 ]
 
-# ────────────────────────────────────────────────────���────────────────────────
-# Helpers
-# ─────────────────────────────────────────────────────────────────────────────
 
 def fmt_crore(v: str) -> str:
     """Format a Decimal-string crore value for display."""
@@ -64,18 +56,13 @@ def check_pdf_page(pdf_path: Path, page_1based: int) -> bool:
         return False
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Check 1 – CSV structure
-# ─────────────────────────────────────────────────────────────────────────────
 
 def validate_csv(rows: list[dict]) -> list[str]:
     errors: list[str] = []
 
-    # Row count
     if len(rows) != 120:
         errors.append(f"Row count: expected 120, got {len(rows)}")
 
-    # Duplicate keys
     seen = {}
     for r in rows:
         key = (r["ticker"], r["fiscal_year"], r["metric"])
@@ -83,7 +70,6 @@ def validate_csv(rows: list[dict]) -> list[str]:
             errors.append(f"Duplicate key: {key}")
         seen[key] = True
 
-    # Zero / negative page_ref
     for r in rows:
         try:
             pg = int(r["page_ref"])
@@ -93,7 +79,6 @@ def validate_csv(rows: list[dict]) -> list[str]:
         if pg <= 0:
             errors.append(f"page_ref <= 0 in {r['ticker']} {r['fiscal_year']} {r['metric']}: {pg}")
 
-    # Valid Decimal for non-NA rows; NA iff broking operating_profit
     for r in rows:
         v = r["value"]
         m = r["metric"]
@@ -116,7 +101,6 @@ def validate_csv(rows: list[dict]) -> list[str]:
             except InvalidOperation:
                 errors.append(f"Cannot parse Decimal: {t} {r['fiscal_year']} {m} = {v}")
 
-    # Coverage: every (ticker, fy, metric) combination
     for ticker in EXPECTED_TICKERS:
         for fy in EXPECTED_FYS:
             for metric in EXPECTED_METRICS:
@@ -126,14 +110,10 @@ def validate_csv(rows: list[dict]) -> list[str]:
     return errors
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Check 2 – Page references
-# ─────────────────────────────────────────────────────────────────────────────
 
 def validate_pages(rows: list[dict], config: dict) -> list[str]:
     errors: list[str] = []
 
-    # Build ticker+fy → pdf_path map from YAML
     pdf_map: dict[tuple, Path] = {}
     total_pages_map: dict[tuple, int] = {}
     for rkey, rcfg in config["reports"].items():
@@ -143,7 +123,6 @@ def validate_pages(rows: list[dict], config: dict) -> list[str]:
         pdf_map[(ticker, fy)]         = pdf_p
         total_pages_map[(ticker, fy)] = rcfg["total_pages"]
 
-    # CSV page_refs
     checked_csv: set[tuple] = set()
     for r in rows:
         key = (r["ticker"], r["fiscal_year"], r["metric"])
@@ -157,19 +136,16 @@ def validate_pages(rows: list[dict], config: dict) -> list[str]:
         if not (1 <= pg <= total):
             errors.append(f"page_ref {pg} out of range [1,{total}] for {key}")
         elif pair not in checked_csv:
-            # Check text extraction once per (ticker, fy)
             if not check_pdf_page(pdf_path, pg):
                 errors.append(f"Empty/invalid text at page {pg} of {pdf_path.name}")
             checked_csv.add(pair)
 
-    # YAML section ranges
     for rkey, rcfg in config["reports"].items():
         ticker   = rcfg["ticker"]
         fy       = rcfg["fiscal_year"]
         pdf_path = ROOT / rcfg["pdf_path"]
         total    = rcfg["total_pages"]
 
-        # Statement pages
         for stype, pg in rcfg["statement_pages"].items():
             if not (1 <= pg <= total):
                 errors.append(f"{rkey} statement_pages.{stype}={pg} out of range [1,{total}]")
@@ -177,7 +153,6 @@ def validate_pages(rows: list[dict], config: dict) -> list[str]:
                 if not check_pdf_page(pdf_path, pg):
                     errors.append(f"{rkey} statement_pages.{stype} p{pg}: empty text")
 
-        # Section ranges
         for sec, sec_cfg in rcfg["sections"].items():
             sp = sec_cfg["start_page"]
             ep = sec_cfg["end_page"]
@@ -187,12 +162,8 @@ def validate_pages(rows: list[dict], config: dict) -> list[str]:
     return errors
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Summary table
-# ─────────────────────────────────────────────────────────────────────────────
 
 def print_summary(rows: list[dict]) -> None:
-    # Build lookup {(ticker, fy, metric): value}
     lkp: dict[tuple, str] = {}
     for r in rows:
         lkp[(r["ticker"], r["fiscal_year"], r["metric"])] = r["value"]
@@ -204,7 +175,6 @@ def print_summary(rows: list[dict]) -> None:
     print("  FINANCIAL METRICS SUMMARY  (₹ Crore, Screener consolidated data)")
     print("═"*110)
 
-    # Header
     hdr = f"{'Ticker':<14} {'FY':<6}"
     for _, short in DISPLAY_METRICS:
         hdr += f" {short:>13}"
@@ -221,12 +191,8 @@ def print_summary(rows: list[dict]) -> None:
         print("─"*110)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Main
-# ─────────────────────────────────────────────────────────────────────────────
 
 def main():
-    # Load data
     with open(CSV_PATH, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
@@ -257,7 +223,6 @@ def main():
     else:
         print(f"  PASS  All statement pages and section ranges valid + non-empty text")
 
-    # Summary table
     print_summary(rows)
 
     print("\n" + "="*60)

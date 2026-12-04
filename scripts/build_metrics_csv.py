@@ -1,15 +1,3 @@
-"""
-Task 3 – Build Financial Metrics CSV
-Reads Screener XLSX files + config/report_sections.yaml and writes
-data/financial_metrics.csv with exactly 120 rows (4 companies × 3 FYs × 10 metrics).
-
-Units:
-  TCS / INFY         → Screener already in ₹ Crore
-  ANGELONE           → Screener in ₹ Crore, PDF in ₹ Million  (1 Cr = 10 M)
-  MOTILALOFS         → Screener in ₹ Crore, PDF in ₹ Lakhs    (1 Cr = 100 L)
-
-Cross-checks use pymupdf text extraction against the PDF's consolidated statements.
-"""
 
 import csv
 import re
@@ -59,18 +47,8 @@ ORDERED_METRICS = [
     "operating_cash_flow",
 ]
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Screener XLSX reader
-# ─────────────────────────────────────────────────────────────────────────────
 
 def read_screener(ticker: str) -> dict[str, dict[str, Decimal]]:
-    """
-    Returns {fy: {label: Decimal_value}} for FY24/FY25/FY26.
-    Labels preserved: Sales, Other Income, Interest, Profit before tax,
-                      Net profit, Equity Share Capital, Reserves,
-                      Borrowings, Cash from Operating Activity.
-    Stops P&L reading at the 'Quarters' header; resumes at BALANCE SHEET / CASH FLOW.
-    """
     path = SCREENER_DIR / TICKER_TO_XLSX[ticker]
     wb   = openpyxl.load_workbook(path, data_only=True)
     ws   = wb["Data Sheet"]
@@ -78,15 +56,13 @@ def read_screener(ticker: str) -> dict[str, dict[str, Decimal]]:
     rows = list(ws.iter_rows(values_only=True))
     wb.close()
 
-    # Locate section header rows
-    section = None          # 'pnl' | 'bs' | 'cf'
-    year_indices: dict[str, int] = {}   # fy -> column index (0-based)
+    section = None
+    year_indices: dict[str, int] = {}
     data: dict[str, dict[str, Decimal]] = {"FY24": {}, "FY25": {}, "FY26": {}}
 
     for row in rows:
         label = str(row[0]).strip() if row[0] is not None else ""
 
-        # ── Section headers ────────────────────────────────────────────────
         if label == "PROFIT & LOSS":
             section = "pnl"
             continue
@@ -100,7 +76,6 @@ def read_screener(ticker: str) -> dict[str, dict[str, Decimal]]:
             section = "cf"
             continue
 
-        # ── Year index row ─────────────────────────────────────────────────
         if label == "Report Date" and section in ("pnl", "bs", "cf"):
             year_indices = {}
             for col_idx, cell in enumerate(row[1:], start=1):
@@ -115,17 +90,14 @@ def read_screener(ticker: str) -> dict[str, dict[str, Decimal]]:
                     year_indices[fy] = col_idx
             continue
 
-        # ── Skip quarterly section ─────────────────────────────────────────
         if section == "quarterly_skip":
             continue
 
-        # ── Data rows ──────────────────────────────────────────────────────
         if section not in ("pnl", "bs", "cf"):
             continue
         if not year_indices:
             continue
 
-        # Collect only the rows we care about
         interesting = {
             "pnl": {"Sales", "Other Income", "Interest",
                     "Profit before tax", "Net profit"},
@@ -148,9 +120,6 @@ def read_screener(ticker: str) -> dict[str, dict[str, Decimal]]:
     return data
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# PDF cross-check helpers
-# ─────────────────────────────────────────────────────────────────────────────
 
 def _extract_numbers(text: str) -> list[Decimal]:
     """Return all numeric tokens (allowing commas) from a text block."""
@@ -174,17 +143,11 @@ def crosscheck_pdf(
     ticker: str,
     fy: str,
     pdf_path: Path,
-    pnl_page: int,       # 1-based
+    pnl_page: int,
     screener_revenue: Decimal,
     screener_pat: Decimal,
     sector: str,
 ) -> None:
-    """
-    Extract text from the PnL page and verify Revenue and PAT are present.
-    Angel One PDFs are in ₹ Million → convert Screener Crore to Million for comparison.
-    Motilal Oswal PDFs are in ₹ Lakhs → convert Screener Crore to Lakhs.
-    TCS / INFY PDFs are in ₹ Crore (direct comparison).
-    """
     doc = pymupdf.open(str(pdf_path))
     page_text = doc[pnl_page - 1].get_text("text")
     doc.close()
@@ -192,12 +155,10 @@ def crosscheck_pdf(
     nums = _extract_numbers(page_text)
 
     if ticker == "ANGELONE":
-        # Screener: Crore. PDF: Million. 1 Cr = 10 M
         rev_pdf  = screener_revenue * Decimal("10")
         pat_pdf  = screener_pat     * Decimal("10")
         unit_note = "Screener=Crore; PDF=Million → ×10"
     elif ticker == "MOTILALOFS":
-        # Screener: Crore. PDF: Lakhs. 1 Cr = 100 L
         rev_pdf  = screener_revenue * Decimal("100")
         pat_pdf  = screener_pat     * Decimal("100")
         unit_note = "Screener=Crore; PDF=Lakhs → ×100"
@@ -206,7 +167,7 @@ def crosscheck_pdf(
         pat_pdf  = screener_pat
         unit_note = "Screener=Crore; PDF=Crore"
 
-    tol = max(abs(rev_pdf) * Decimal("0.01"), Decimal("2"))  # 1% or 2 units
+    tol = max(abs(rev_pdf) * Decimal("0.01"), Decimal("2"))
 
     rev_found = any(_near(n, rev_pdf, tol) for n in nums)
     pat_found = any(_near(n, pat_pdf, tol) for n in nums)
@@ -219,9 +180,6 @@ def crosscheck_pdf(
     )
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Metric builder
-# ─────────────────────────────────────────────────────────────────────────────
 
 def build_metrics(
     ticker: str,
@@ -231,10 +189,6 @@ def build_metrics(
     screener: dict[str, Decimal],
     stmt_pages: dict[str, int],
 ) -> list[dict]:
-    """
-    Returns a list of 10 metric dicts for one (ticker, fy) combination.
-    All values in INR_CRORE using Decimal arithmetic.
-    """
     rows = []
     is_broking = (sector == "BROKING_FINTECH")
 
@@ -254,7 +208,6 @@ def build_metrics(
     total_income_val  = revenue + other_inc
     total_equity_val  = eq_cap + reserves
 
-    # Operating profit: EBIT for IT_SERVICES; NA for brokers
     if is_broking:
         op_profit_val = "NA"
     else:
@@ -293,9 +246,6 @@ def build_metrics(
     return rows
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Main
-# ─────────────────────────────────────────────────────────────────────────────
 
 def main():
     with open(CONFIG_PATH, encoding="utf-8") as f:
@@ -304,7 +254,6 @@ def main():
     all_rows: list[dict] = []
     FYS = ["FY24", "FY25", "FY26"]
 
-    # Group report config by ticker
     by_ticker: dict[str, dict] = {}
     for rkey, rcfg in config["reports"].items():
         ticker = rcfg["ticker"]
@@ -331,7 +280,6 @@ def main():
 
             screener = screener_all.get(fy, {})
 
-            # Cross-check
             crosscheck_pdf(
                 report_key     = f"{ticker.lower()}_{fy.lower()}",
                 ticker         = ticker,
@@ -346,12 +294,10 @@ def main():
             rows = build_metrics(ticker, company, sector, fy, screener, stmt)
             all_rows.extend(rows)
 
-            # Quick sanity print
             rev = screener.get("Sales", Decimal("0"))
             pat = screener.get("Net profit", Decimal("0"))
             print(f"  {fy}: Revenue={rev:>12} | PAT={pat:>10} | rows={len(rows)}")
 
-    # Write CSV
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = ["ticker","company","sector","fiscal_year","metric",
                   "value","unit","statement_label","page_ref"]

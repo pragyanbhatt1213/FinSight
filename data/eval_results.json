@@ -1,0 +1,3854 @@
+{
+  "generated_at": "2026-12-04T11:12:00.419738+00:00",
+  "split": "all",
+  "summary": {
+    "overall": {
+      "total": 35,
+      "passed": 35,
+      "accuracy": 1.0,
+      "refusal_rate": 0.11428571428571428,
+      "page_recall": 1.0,
+      "source_page_recall": 0.8846153846153846,
+      "questions_with_page_match": 13,
+      "questions_with_gold_pages": 13,
+      "matched_gold_pages": 23,
+      "gold_pages": 26,
+      "p50_latency_ms": 7634.446599986404,
+      "p95_latency_ms": 20634.280540002506
+    },
+    "by_split": {
+      "dev": {
+        "total": 25,
+        "passed": 25,
+        "accuracy": 1.0,
+        "refusal_rate": 0.08,
+        "page_recall": 1.0,
+        "source_page_recall": 0.8333333333333334,
+        "questions_with_page_match": 9,
+        "questions_with_gold_pages": 9,
+        "matched_gold_pages": 15,
+        "gold_pages": 18,
+        "p50_latency_ms": 8752.078799996525,
+        "p95_latency_ms": 19754.83089999761
+      },
+      "test": {
+        "total": 10,
+        "passed": 10,
+        "accuracy": 1.0,
+        "refusal_rate": 0.2,
+        "page_recall": 1.0,
+        "source_page_recall": 1.0,
+        "questions_with_page_match": 4,
+        "questions_with_gold_pages": 4,
+        "matched_gold_pages": 8,
+        "gold_pages": 8,
+        "p50_latency_ms": 5802.620650007157,
+        "p95_latency_ms": 22306.194230008976
+      }
+    },
+    "by_category": {
+      "numeric_lookup": {
+        "total": 10,
+        "passed": 10,
+        "accuracy": 1.0,
+        "refusal_rate": 0.0,
+        "page_recall": null,
+        "source_page_recall": null,
+        "questions_with_page_match": 0,
+        "questions_with_gold_pages": 0,
+        "matched_gold_pages": 0,
+        "gold_pages": 0,
+        "p50_latency_ms": 11424.842650012579,
+        "p95_latency_ms": 17095.163410005625
+      },
+      "ratio_computation": {
+        "total": 8,
+        "passed": 8,
+        "accuracy": 1.0,
+        "refusal_rate": 0.0,
+        "page_recall": null,
+        "source_page_recall": null,
+        "questions_with_page_match": 0,
+        "questions_with_gold_pages": 0,
+        "matched_gold_pages": 0,
+        "gold_pages": 0,
+        "p50_latency_ms": 8900.568049983121,
+        "p95_latency_ms": 17640.469899994783
+      },
+      "text_retrieval": {
+        "total": 7,
+        "passed": 7,
+        "accuracy": 1.0,
+        "refusal_rate": 0.0,
+        "page_recall": 1.0,
+        "source_page_recall": 1.0,
+        "questions_with_page_match": 7,
+        "questions_with_gold_pages": 7,
+        "matched_gold_pages": 7,
+        "gold_pages": 7,
+        "p50_latency_ms": 8752.078799996525,
+        "p95_latency_ms": 20833.160010009302
+      },
+      "multi_hop_compare": {
+        "total": 6,
+        "passed": 6,
+        "accuracy": 1.0,
+        "refusal_rate": 0.0,
+        "page_recall": 1.0,
+        "source_page_recall": 0.8421052631578947,
+        "questions_with_page_match": 6,
+        "questions_with_gold_pages": 6,
+        "matched_gold_pages": 16,
+        "gold_pages": 19,
+        "p50_latency_ms": 4914.799249992939,
+        "p95_latency_ms": 23791.56937499647
+      },
+      "unanswerable": {
+        "total": 4,
+        "passed": 4,
+        "accuracy": 1.0,
+        "refusal_rate": 1.0,
+        "page_recall": null,
+        "source_page_recall": null,
+        "questions_with_page_match": 0,
+        "questions_with_gold_pages": 0,
+        "matched_gold_pages": 0,
+        "gold_pages": 0,
+        "p50_latency_ms": 4.66045003850013,
+        "p95_latency_ms": 4.763505037408322
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q001",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What was TCS's consolidated revenue from operations for FY2023-24?",
+      "expected_answer": "₹240893.00 crore",
+      "answer": "TCS's consolidated revenue from operations for FY2023-24 (FY24) was ₹240,893.00 crore [tcs_fy24.pdf | Page 181].",
+      "latency_ms": 12109.330000006594,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 181,
+          "ticker": "TCS",
+          "fiscal_year": "FY24",
+          "metric": "revenue_from_operations"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "ticker": "TCS",
+            "metric": "revenue_from_operations",
+            "fiscal_year": "FY24"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "TCS",
+            "fiscal_year": "FY24",
+            "metric": "revenue_from_operations",
+            "value": "240893.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "tcs_fy24.pdf",
+            "page_number": 181
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 240893.0,
+          "text": "240893.00",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 24.0,
+          "text": "24",
+          "suffix": null
+        },
+        {
+          "value": 240893.0,
+          "text": "240,893.00",
+          "suffix": null
+        },
+        {
+          "value": 181.0,
+          "text": "181",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 240893.0,
+          "actual": 240893.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q002",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What was Infosys's consolidated net profit (PAT) for FY2024-25?",
+      "expected_answer": "₹26713.00 crore",
+      "answer": "Infosys's consolidated net profit (PAT) for FY2024-25 (FY25) was **₹26,713.00 crore** [infy_fy25.pdf | Page 276].",
+      "latency_ms": 14311.838099965826,
+      "citations": [
+        {
+          "pdf_file": "infy_fy25.pdf",
+          "page_number": 276,
+          "ticker": "INFY",
+          "fiscal_year": "FY25",
+          "metric": "net_profit"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY25",
+            "metric": "net_profit",
+            "ticker": "INFY"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "INFY",
+            "fiscal_year": "FY25",
+            "metric": "net_profit",
+            "value": "26713.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "infy_fy25.pdf",
+            "page_number": 276
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 26713.0,
+          "text": "26713.00",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 25.0,
+          "text": "25",
+          "suffix": null
+        },
+        {
+          "value": 26713.0,
+          "text": "26,713.00",
+          "suffix": null
+        },
+        {
+          "value": 276.0,
+          "text": "276",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 26713.0,
+          "actual": 26713.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q003",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What was TCS's consolidated profit before tax for FY2025-26?",
+      "expected_answer": "₹65487.00 crore",
+      "answer": "TCS's consolidated profit before tax for FY2025-26 (FY26) was ₹65,487.00 crore [tcs_fy26.pdf | Page 167].",
+      "latency_ms": 4508.703299972694,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy26.pdf",
+          "page_number": 167,
+          "ticker": "TCS",
+          "fiscal_year": "FY26",
+          "metric": "profit_before_tax"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "ticker": "TCS",
+            "fiscal_year": "FY26",
+            "metric": "profit_before_tax"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "TCS",
+            "fiscal_year": "FY26",
+            "metric": "profit_before_tax",
+            "value": "65487.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "tcs_fy26.pdf",
+            "page_number": 167
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 65487.0,
+          "text": "65487.00",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 26.0,
+          "text": "26",
+          "suffix": null
+        },
+        {
+          "value": 65487.0,
+          "text": "65,487.00",
+          "suffix": null
+        },
+        {
+          "value": 167.0,
+          "text": "167",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 65487.0,
+          "actual": 65487.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q004",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What was Angel One's consolidated total equity (share capital + reserves) as at 31 March 2024?",
+      "expected_answer": "₹3038.60 crore",
+      "answer": "Angel One's consolidated total equity (share capital + reserves) as at 31 March 2024 (FY24) was ₹3,038.60 crore [angelone_fy24.pdf | Page 249].",
+      "latency_ms": 11371.595300035551,
+      "citations": [
+        {
+          "pdf_file": "angelone_fy24.pdf",
+          "page_number": 249,
+          "ticker": "ANGELONE",
+          "fiscal_year": "FY24",
+          "metric": "total_equity"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "metric": "total_equity",
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY24"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY24",
+            "metric": "total_equity",
+            "value": "3038.60",
+            "unit": "INR_CRORE",
+            "pdf_file": "angelone_fy24.pdf",
+            "page_number": 249
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 3038.6,
+          "text": "3038.60",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 31.0,
+          "text": "31",
+          "suffix": null
+        },
+        {
+          "value": 2024.0,
+          "text": "2024",
+          "suffix": null
+        },
+        {
+          "value": 3038.6,
+          "text": "3,038.60",
+          "suffix": null
+        },
+        {
+          "value": 249.0,
+          "text": "249",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 3038.6,
+          "actual": 3038.6
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q005",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What was Motilal Oswal Financial Services' consolidated borrowings as at 31 March 2025?",
+      "expected_answer": "₹14731.61 crore",
+      "answer": "As at 31 March 2025, Motilal Oswal Financial Services' consolidated borrowings (total debt) stood at **INR 14,731.61 crore** [motilalofs_fy25.pdf | Page 288].",
+      "latency_ms": 2728.3162000239827,
+      "citations": [
+        {
+          "pdf_file": "motilalofs_fy25.pdf",
+          "page_number": 288,
+          "ticker": "MOTILALOFS",
+          "fiscal_year": "FY25",
+          "metric": "total_debt"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "ticker": "MOTILALOFS",
+            "metric": "total_debt",
+            "fiscal_year": "FY25"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "MOTILALOFS",
+            "fiscal_year": "FY25",
+            "metric": "total_debt",
+            "value": "14731.61",
+            "unit": "INR_CRORE",
+            "pdf_file": "motilalofs_fy25.pdf",
+            "page_number": 288
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 14731.61,
+          "text": "14731.61",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 31.0,
+          "text": "31",
+          "suffix": null
+        },
+        {
+          "value": 14731.61,
+          "text": "14,731.61",
+          "suffix": null
+        },
+        {
+          "value": 288.0,
+          "text": "288",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 14731.61,
+          "actual": 14731.61
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q006",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What was Infosys's consolidated revenue from operations for FY2025-26?",
+      "expected_answer": "₹178650.00 crore",
+      "answer": "Infosys's consolidated revenue from operations for FY2025-26 (FY26) was **INR 178,650.00 crore** [infy_fy26.pdf | Page 287].",
+      "latency_ms": 11478.089999989606,
+      "citations": [
+        {
+          "pdf_file": "infy_fy26.pdf",
+          "page_number": 287,
+          "ticker": "INFY",
+          "fiscal_year": "FY26",
+          "metric": "revenue_from_operations"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "ticker": "INFY",
+            "fiscal_year": "FY26",
+            "metric": "revenue_from_operations"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "INFY",
+            "fiscal_year": "FY26",
+            "metric": "revenue_from_operations",
+            "value": "178650.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "infy_fy26.pdf",
+            "page_number": 287
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 178650.0,
+          "text": "178650.00",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 26.0,
+          "text": "26",
+          "suffix": null
+        },
+        {
+          "value": 178650.0,
+          "text": "178,650.00",
+          "suffix": null
+        },
+        {
+          "value": 287.0,
+          "text": "287",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 178650.0,
+          "actual": 178650.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q007",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What were Angel One's consolidated finance costs for FY2024-25?",
+      "expected_answer": "₹295.89 crore",
+      "answer": "Angel One's consolidated finance costs for FY2024-25 (FY25) were ₹295.89 crore [angelone_fy25.pdf | Page 50].",
+      "latency_ms": 16859.396999992896,
+      "citations": [
+        {
+          "pdf_file": "angelone_fy25.pdf",
+          "page_number": 50,
+          "ticker": "ANGELONE",
+          "fiscal_year": "FY25",
+          "metric": "finance_costs"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY25",
+            "ticker": "ANGELONE",
+            "metric": "finance_costs"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY25",
+            "metric": "finance_costs",
+            "value": "295.89",
+            "unit": "INR_CRORE",
+            "pdf_file": "angelone_fy25.pdf",
+            "page_number": 50
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 295.89,
+          "text": "295.89",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 25.0,
+          "text": "25",
+          "suffix": null
+        },
+        {
+          "value": 295.89,
+          "text": "295.89",
+          "suffix": null
+        },
+        {
+          "value": 50.0,
+          "text": "50",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 295.89,
+          "actual": 295.89
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q008",
+      "split": "dev",
+      "category": "numeric_lookup",
+      "question": "What was TCS's consolidated cash flow from operating activities for FY2024-25?",
+      "expected_answer": "₹48908.00 crore",
+      "answer": "TCS's consolidated cash flow from operating activities for FY2024-25 (FY25) was **₹48,908.00 crore** [tcs_fy25.pdf | Page 184].",
+      "latency_ms": 2631.1509999795817,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy25.pdf",
+          "page_number": 184,
+          "ticker": "TCS",
+          "fiscal_year": "FY25",
+          "metric": "operating_cash_flow"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY25",
+            "metric": "operating_cash_flow",
+            "ticker": "TCS"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "TCS",
+            "fiscal_year": "FY25",
+            "metric": "operating_cash_flow",
+            "value": "48908.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "tcs_fy25.pdf",
+            "page_number": 184
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 48908.0,
+          "text": "48908.00",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 25.0,
+          "text": "25",
+          "suffix": null
+        },
+        {
+          "value": 48908.0,
+          "text": "48,908.00",
+          "suffix": null
+        },
+        {
+          "value": 184.0,
+          "text": "184",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 48908.0,
+          "actual": 48908.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q009",
+      "split": "test",
+      "category": "numeric_lookup",
+      "question": "What was Motilal Oswal Financial Services' consolidated net profit for FY2025-26?",
+      "expected_answer": "₹1869.31 crore",
+      "answer": "For FY2025-26 (FY26), Motilal Oswal Financial Services' consolidated net profit was **₹1,869.31 crore** [motilalofs_fy26.pdf | Page 346].",
+      "latency_ms": 8624.018600035924,
+      "citations": [
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 346,
+          "ticker": "MOTILALOFS",
+          "fiscal_year": "FY26",
+          "metric": "net_profit"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY26",
+            "ticker": "MOTILALOFS",
+            "metric": "net_profit"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "MOTILALOFS",
+            "fiscal_year": "FY26",
+            "metric": "net_profit",
+            "value": "1869.31",
+            "unit": "INR_CRORE",
+            "pdf_file": "motilalofs_fy26.pdf",
+            "page_number": 346
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 1869.31,
+          "text": "1869.31",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 26.0,
+          "text": "26",
+          "suffix": null
+        },
+        {
+          "value": 1869.31,
+          "text": "1,869.31",
+          "suffix": null
+        },
+        {
+          "value": 346.0,
+          "text": "346",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 1869.31,
+          "actual": 1869.31
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q010",
+      "split": "test",
+      "category": "numeric_lookup",
+      "question": "What was Infosys's consolidated borrowings as at 31 March 2024?",
+      "expected_answer": "₹8359.00 crore",
+      "answer": "Infosys's consolidated borrowings (total debt) as at 31 March 2024 (FY24) was ₹8,359.00 crore [infy_fy24.pdf | Page 271].",
+      "latency_ms": 17288.06320001604,
+      "citations": [
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 271,
+          "ticker": "INFY",
+          "fiscal_year": "FY24",
+          "metric": "total_debt"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY24",
+            "ticker": "INFY",
+            "metric": "total_debt"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "INFY",
+            "fiscal_year": "FY24",
+            "metric": "total_debt",
+            "value": "8359.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "infy_fy24.pdf",
+            "page_number": 271
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 8359.0,
+          "text": "8359.00",
+          "suffix": null
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 31.0,
+          "text": "31",
+          "suffix": null
+        },
+        {
+          "value": 2024.0,
+          "text": "2024",
+          "suffix": null
+        },
+        {
+          "value": 8359.0,
+          "text": "8,359.00",
+          "suffix": null
+        },
+        {
+          "value": 271.0,
+          "text": "271",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 8359.0,
+          "actual": 8359.0
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q011",
+      "split": "dev",
+      "category": "ratio_computation",
+      "question": "What was TCS's consolidated net profit margin for FY2023-24?",
+      "expected_answer": "19.06%",
+      "answer": "For FY2023-24 (FY24), TCS's consolidated net profit margin was **19.06%**, based on a net profit of ₹45,908.00 crore and revenue from operations of ₹240,893.00 crore [tcs_fy24.pdf | Page 181].",
+      "latency_ms": 6300.166100030765,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 181,
+          "metric": "net_profit"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "fiscal_year": "FY24",
+            "ratio_type": "net_margin",
+            "ticker": "TCS"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "net_margin",
+            "ticker": "TCS",
+            "fiscal_year": "FY24",
+            "value": "19.06",
+            "unit": "%",
+            "formula": "(net_profit / revenue_from_operations) * 100",
+            "calculation": "(45908.00 / 240893.00) * 100",
+            "inputs": {
+              "net_profit": "45908.00",
+              "revenue_from_operations": "240893.00"
+            },
+            "sources": [
+              {
+                "metric": "net_profit",
+                "pdf_file": "tcs_fy24.pdf",
+                "page_number": 181
+              },
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "tcs_fy24.pdf",
+                "page_number": 181
+              }
+            ]
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 19.06,
+          "text": "19.06",
+          "suffix": "%"
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 24.0,
+          "text": "24",
+          "suffix": null
+        },
+        {
+          "value": 19.06,
+          "text": "19.06",
+          "suffix": "%"
+        },
+        {
+          "value": 45908.0,
+          "text": "45,908.00",
+          "suffix": null
+        },
+        {
+          "value": 240893.0,
+          "text": "240,893.00",
+          "suffix": null
+        },
+        {
+          "value": 181.0,
+          "text": "181",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 19.06,
+          "actual": 19.06
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q012",
+      "split": "dev",
+      "category": "ratio_computation",
+      "question": "What was Infosys's Return on Equity (ROE) for FY2024-25?",
+      "expected_answer": "27.88%",
+      "answer": "Infosys's Return on Equity (ROE) for FY2024-25 (FY25) was **27.88%** (calculated using net profit of ₹26,713.00 crores and total equity of ₹95,818.00 crores) [infy_fy25.pdf | Page 275, 276].",
+      "latency_ms": 11564.099300012458,
+      "citations": [
+        {
+          "pdf_file": "infy_fy25.pdf",
+          "page_number": 276,
+          "metric": "net_profit"
+        },
+        {
+          "pdf_file": "infy_fy25.pdf",
+          "page_number": 275,
+          "metric": "total_equity"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ticker": "INFY",
+            "fiscal_year": "FY25",
+            "ratio_type": "roe"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "roe",
+            "ticker": "INFY",
+            "fiscal_year": "FY25",
+            "value": "27.88",
+            "unit": "%",
+            "formula": "(net_profit / total_equity) * 100",
+            "calculation": "(26713.00 / 95818.00) * 100",
+            "inputs": {
+              "net_profit": "26713.00",
+              "total_equity": "95818.00"
+            },
+            "sources": [
+              {
+                "metric": "net_profit",
+                "pdf_file": "infy_fy25.pdf",
+                "page_number": 276
+              },
+              {
+                "metric": "total_equity",
+                "pdf_file": "infy_fy25.pdf",
+                "page_number": 275
+              }
+            ]
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 27.88,
+          "text": "27.88",
+          "suffix": "%"
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 25.0,
+          "text": "25",
+          "suffix": null
+        },
+        {
+          "value": 27.88,
+          "text": "27.88",
+          "suffix": "%"
+        },
+        {
+          "value": 26713.0,
+          "text": "26,713.00",
+          "suffix": null
+        },
+        {
+          "value": 95818.0,
+          "text": "95,818.00",
+          "suffix": null
+        },
+        {
+          "value": 276.0,
+          "text": "276",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 27.88,
+          "actual": 27.88
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q013",
+      "split": "dev",
+      "category": "ratio_computation",
+      "question": "What was Angel One's consolidated operating profit margin for FY2023-24?",
+      "expected_answer": "NOT_APPLICABLE",
+      "answer": "NOT_APPLICABLE. \n\nFor Angel One (ANGELONE), operating profit and operating margin (EBIT-based) are NOT_APPLICABLE because Angel One follows Ind AS Division III (non-banking financial companies / broking entities), where operating profit is not a standard reported line item on the statement of profit and loss.",
+      "latency_ms": 11300.210700021125,
+      "citations": [],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ratio_type": "operating_margin",
+            "fiscal_year": "FY24",
+            "ticker": "ANGELONE"
+          },
+          "output": {
+            "status": "NOT_APPLICABLE",
+            "reason": "Ind AS Division III broking/fintech entity; EBIT-based operating profit is not applicable"
+          }
+        }
+      ],
+      "passed": true,
+      "expected_values": [],
+      "matched_values": []
+    },
+    {
+      "id": "Q014",
+      "split": "dev",
+      "category": "ratio_computation",
+      "question": "What was Motilal Oswal Financial Services' consolidated operating profit margin for FY2024-25?",
+      "expected_answer": "NOT_APPLICABLE",
+      "answer": "Motilal Oswal Financial Services operates under Ind AS Division III (NBFC/Broking format), where EBIT-based operating profit and operating margin are NOT_APPLICABLE.",
+      "latency_ms": 6500.9253999451175,
+      "citations": [],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "fiscal_year": "FY25",
+            "ratio_type": "operating_margin",
+            "ticker": "MOTILALOFS"
+          },
+          "output": {
+            "status": "NOT_APPLICABLE",
+            "reason": "Ind AS Division III broking/fintech entity; EBIT-based operating profit is not applicable"
+          }
+        }
+      ],
+      "passed": true,
+      "expected_values": [],
+      "matched_values": []
+    },
+    {
+      "id": "Q015",
+      "split": "dev",
+      "category": "ratio_computation",
+      "question": "What was TCS's consolidated Debt-to-Equity ratio as at 31 March 2025?",
+      "expected_answer": "0.0991x",
+      "answer": "TCS's consolidated Debt-to-Equity ratio as at 31 March 2025 (FY25) was **0.0991x** (calculated as total debt of ₹9,392.00 crore divided by total equity of ₹94,756.00 crore) [tcs_fy25.pdf | Page 180].",
+      "latency_ms": 4162.408100033645,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy25.pdf",
+          "page_number": 180,
+          "metric": "total_debt"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "fiscal_year": "FY25",
+            "ticker": "TCS",
+            "ratio_type": "debt_to_equity"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "debt_to_equity",
+            "ticker": "TCS",
+            "fiscal_year": "FY25",
+            "value": "0.0991",
+            "unit": "x",
+            "formula": "total_debt / total_equity",
+            "calculation": "(9392.00 / 94756.00)",
+            "inputs": {
+              "total_debt": "9392.00",
+              "total_equity": "94756.00"
+            },
+            "sources": [
+              {
+                "metric": "total_debt",
+                "pdf_file": "tcs_fy25.pdf",
+                "page_number": 180
+              },
+              {
+                "metric": "total_equity",
+                "pdf_file": "tcs_fy25.pdf",
+                "page_number": 180
+              }
+            ]
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 0.0991,
+          "text": "0.0991",
+          "suffix": "x"
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 31.0,
+          "text": "31",
+          "suffix": null
+        },
+        {
+          "value": 2025.0,
+          "text": "2025",
+          "suffix": null
+        },
+        {
+          "value": 0.0991,
+          "text": "0.0991",
+          "suffix": "x"
+        },
+        {
+          "value": 9392.0,
+          "text": "9,392.00",
+          "suffix": null
+        },
+        {
+          "value": 94756.0,
+          "text": "94,756.00",
+          "suffix": null
+        },
+        {
+          "value": 180.0,
+          "text": "180",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 0.0991,
+          "actual": 0.0991
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q016",
+      "split": "dev",
+      "category": "ratio_computation",
+      "question": "What was Infosys's YoY revenue growth rate from FY2023-24 to FY2024-25?",
+      "expected_answer": "6.06%",
+      "answer": "Infosys's YoY revenue growth rate from FY2023-24 (FY24) to FY2024-25 (FY25) was **6.06%** [infy_fy24.pdf | Page 272, infy_fy25.pdf | Page 276].",
+      "latency_ms": 20098.49679999752,
+      "citations": [
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 272,
+          "metric": "revenue_from_operations"
+        },
+        {
+          "pdf_file": "infy_fy25.pdf",
+          "page_number": 276,
+          "metric": "revenue_from_operations"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ticker": "INFY",
+            "end_fiscal_year": "FY25",
+            "fiscal_year": "FY24",
+            "ratio_type": "yoy_growth"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "yoy_growth",
+            "ticker": "INFY",
+            "fiscal_year": "FY24",
+            "end_fiscal_year": "FY25",
+            "value": "6.06",
+            "unit": "%",
+            "formula": "((end_val - start_val) / start_val) * 100",
+            "calculation": "((162990.00 - 153670.00) / 153670.00) * 100",
+            "inputs": {
+              "start_revenue_from_operations": "153670.00",
+              "end_revenue_from_operations": "162990.00"
+            },
+            "sources": [
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "infy_fy24.pdf",
+                "page_number": 272
+              },
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "infy_fy25.pdf",
+                "page_number": 276
+              }
+            ]
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 6.06,
+          "text": "6.06",
+          "suffix": "%"
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 24.0,
+          "text": "24",
+          "suffix": null
+        },
+        {
+          "value": 25.0,
+          "text": "25",
+          "suffix": null
+        },
+        {
+          "value": 6.06,
+          "text": "6.06",
+          "suffix": "%"
+        },
+        {
+          "value": 276.0,
+          "text": "276",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 6.06,
+          "actual": 6.06
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q017",
+      "split": "test",
+      "category": "ratio_computation",
+      "question": "What was TCS's 2-year revenue CAGR from FY2023-24 to FY2025-26?",
+      "expected_answer": "5.28%",
+      "answer": "TCS's 2-year revenue CAGR from FY2023-24 (FY24) to FY2025-26 (FY26) was **5.28%** [tcs_fy24.pdf | Page 181, tcs_fy26.pdf | Page 167].",
+      "latency_ms": 3918.968899990432,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 181,
+          "metric": "revenue_from_operations"
+        },
+        {
+          "pdf_file": "tcs_fy26.pdf",
+          "page_number": 167,
+          "metric": "revenue_from_operations"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ratio_type": "cagr_revenue",
+            "end_fiscal_year": "FY26",
+            "fiscal_year": "FY24",
+            "ticker": "TCS"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "cagr_revenue",
+            "ticker": "TCS",
+            "fiscal_year": "FY24",
+            "end_fiscal_year": "FY26",
+            "value": "5.28",
+            "unit": "%",
+            "formula": "((end_revenue / start_revenue) ** (1 / years) - 1) * 100",
+            "calculation": "((267021.00 / 240893.00) ** (1 / 2) - 1) * 100",
+            "inputs": {
+              "start_revenue_from_operations": "240893.00",
+              "end_revenue_from_operations": "267021.00"
+            },
+            "sources": [
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "tcs_fy24.pdf",
+                "page_number": 181
+              },
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "tcs_fy26.pdf",
+                "page_number": 167
+              }
+            ]
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 5.28,
+          "text": "5.28",
+          "suffix": "%"
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 2.0,
+          "text": "2",
+          "suffix": null
+        },
+        {
+          "value": 24.0,
+          "text": "24",
+          "suffix": null
+        },
+        {
+          "value": 26.0,
+          "text": "26",
+          "suffix": null
+        },
+        {
+          "value": 5.28,
+          "text": "5.28",
+          "suffix": "%"
+        },
+        {
+          "value": 167.0,
+          "text": "167",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 5.28,
+          "actual": 5.28
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q018",
+      "split": "test",
+      "category": "ratio_computation",
+      "question": "What was Motilal Oswal Financial Services' Return on Equity for FY2023-24?",
+      "expected_answer": "27.96%",
+      "answer": "Motilal Oswal Financial Services' Return on Equity (ROE) for FY2023-24 (FY24) was **27.96%**, based on a net profit of ₹2,441.06 crores and total equity of ₹8,731.77 crores [motilalofs_fy24.pdf | Page 266, 267].",
+      "latency_ms": 13075.562799989711,
+      "citations": [
+        {
+          "pdf_file": "motilalofs_fy24.pdf",
+          "page_number": 267,
+          "metric": "net_profit"
+        },
+        {
+          "pdf_file": "motilalofs_fy24.pdf",
+          "page_number": 266,
+          "metric": "total_equity"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ratio_type": "roe",
+            "ticker": "MOTILALOFS",
+            "fiscal_year": "FY24"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "roe",
+            "ticker": "MOTILALOFS",
+            "fiscal_year": "FY24",
+            "value": "27.96",
+            "unit": "%",
+            "formula": "(net_profit / total_equity) * 100",
+            "calculation": "(2441.06 / 8731.77) * 100",
+            "inputs": {
+              "net_profit": "2441.06",
+              "total_equity": "8731.77"
+            },
+            "sources": [
+              {
+                "metric": "net_profit",
+                "pdf_file": "motilalofs_fy24.pdf",
+                "page_number": 267
+              },
+              {
+                "metric": "total_equity",
+                "pdf_file": "motilalofs_fy24.pdf",
+                "page_number": 266
+              }
+            ]
+          }
+        }
+      ],
+      "expected_values": [
+        {
+          "value": 27.96,
+          "text": "27.96",
+          "suffix": "%"
+        }
+      ],
+      "answer_values": [
+        {
+          "value": 24.0,
+          "text": "24",
+          "suffix": null
+        },
+        {
+          "value": 27.96,
+          "text": "27.96",
+          "suffix": "%"
+        },
+        {
+          "value": 2441.06,
+          "text": "2,441.06",
+          "suffix": null
+        },
+        {
+          "value": 8731.77,
+          "text": "8,731.77",
+          "suffix": null
+        },
+        {
+          "value": 267.0,
+          "text": "267",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 27.96,
+          "actual": 27.96
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q019",
+      "split": "dev",
+      "category": "text_retrieval",
+      "question": "According to TCS's FY2023-24 Annual Report, what framework does TCS use for Enterprise Risk Management and what is its primary purpose?",
+      "expected_answer": "TCS uses its Enterprise Risk Management (ERM) framework to protect the company's business and clients, and to add value for all stakeholders by effectively managing and mitigating risks.",
+      "answer": "According to TCS's FY2023–24 Annual Report, the company follows a comprehensive Enterprise Risk Management (ERM) framework based on best practices from **COSO 2017** and **ISO 31000:2018** [tcs_fy24.pdf | Page 79]. \n\nThe framework encompasses risk identification, risk assessment, risk response planning and actions, risk monitoring, and overall risk governance [tcs_fy24.pdf | Page 79].\n\nIts primary purposes are to:\n* Effectively manage and mitigate risks to protect the company's business, its clients, add value for all stakeholders, and ensure that the company's reputation remains intact [tcs_fy24.pdf | Page 79].\n* Foster a risk-aware culture and empower leaders to take intelligent risks to maximize value [tcs_fy24.pdf | Page 79].\n* Ensure the long-term sustainability and success of the company by proactively managing and mitigating risks [tcs_fy24.pdf | Page 79].",
+      "latency_ms": 18380.167299997993,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 79,
+          "section": "risk_factors"
+        },
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 79,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "fiscal_year": "FY24",
+            "query": "Enterprise Risk Management framework primary purpose",
+            "ticker": "TCS"
+          },
+          "output": [
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 79,
+              "section": "risk_factors",
+              "rrf_score": 0.01639344262295082,
+              "content": "[TCS | FY24 | risk_factors | Page 79]\n79\nManagement Discussion and Analysis\n10\t\n GRI 3-3 \n11\t\n GRI 201-2\nEnterprise Risk Management\nTCS understands the importance of effectively managing and \nmitigating risks to protect the company’s business, its clients, \nto add value for all its stakeholders, and ensuring that the \ncompany’s reputation is intact.\nThe company follows a comprehensive enterprise risk \nmanagement framework (based on best practices from COSO \n2017 and ISO 31000:2018) that encompasses risk identification, \nrisk assessment, risk response planning and actions, risk \nmonitoring and overall risk governance. Fostering a risk aware \nculture and empowering leaders to take intelligent risks to \nmaximize value are crucial. TCS regularly conducts risk reviews, \nassessments, and scenario planning to anticipate potential \nchallenges and develop mitigation plans. Key risk indicators"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 79,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[TCS | FY24 | mda | Page 79]\n79\nManagement Discussion and Analysis\n10\t\n GRI 3-3 \n11\t\n GRI 201-2\nEnterprise Risk Management\nTCS understands the importance of effectively managing and \nmitigating risks to protect the company’s business, its clients, \nto add value for all its stakeholders, and ensuring that the \ncompany’s reputation is intact.\nThe company follows a comprehensive enterprise risk \nmanagement framework (based on best practices from COSO \n2017 and ISO 31000:2018) that encompasses risk identification, \nrisk assessment, risk response planning and actions, risk \nmonitoring and overall risk governance. Fostering a risk aware \nculture and empowering leaders to take intelligent risks to \nmaximize value are crucial. TCS regularly conducts risk reviews, \nassessments, and scenario planning to anticipate potential \nchallenges and develop mitigation plans. Key risk indicators"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 79,
+              "section": "risk_factors",
+              "rrf_score": 0.015873015873015872,
+              "content": "[TCS | FY24 | risk_factors | Page 79]\nbottom-up approach across the enterprise, business units, \ngeographies, business functions, customer relationships and \nindividual projects.\nBy proactively managing and mitigating these risks, the \ncompany’s aim is to ensure the long-term sustainability and \nsuccess of the company. TCS is confident that its robust \nrisk management initiatives, coupled with its commitment \nto innovation and excellence, will enable the company to \nnavigate the challenges of the IT industry and capitalize on the \nopportunities that lie ahead.\nListed below are some of the key risks and opportunities, \nanticipated impact on the company and mitigation strategies. \nKey Risks (R) / \nOpportunity (O)\nImpact on the Company\nIn case of risk or opportunity, approach to adapt \nor mitigate10\nFinancial \nimplications \nof the risk or \nopportunity11\nVolatile global \npolitical and \neconomic \nenvironment (R)"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 79,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[TCS | FY24 | mda | Page 79]\nbottom-up approach across the enterprise, business units, \ngeographies, business functions, customer relationships and \nindividual projects.\nBy proactively managing and mitigating these risks, the \ncompany’s aim is to ensure the long-term sustainability and \nsuccess of the company. TCS is confident that its robust \nrisk management initiatives, coupled with its commitment \nto innovation and excellence, will enable the company to \nnavigate the challenges of the IT industry and capitalize on the \nopportunities that lie ahead.\nListed below are some of the key risks and opportunities, \nanticipated impact on the company and mitigation strategies. \nKey Risks (R) / \nOpportunity (O)\nImpact on the Company\nIn case of risk or opportunity, approach to adapt \nor mitigate10\nFinancial \nimplications \nof the risk or \nopportunity11\nVolatile global \npolitical and \neconomic \nenvironment (R)"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 79,
+              "section": "risk_factors",
+              "rrf_score": 0.015384615384615385,
+              "content": "[TCS | FY24 | risk_factors | Page 79]\nassessments, and scenario planning to anticipate potential \nchallenges and develop mitigation plans. Key risk indicators \nand control indicators are used to assess risks, provide early \nwarnings, and consider effectiveness of the mitigation actions, \nrespectively. Furthermore, the company engages with all \nstakeholders, including customers, employees, suppliers, \npartners and regulatory authorities, to ensure transparent and \ncollaborative risk management practices.\nTCS takes a holistic view of its enterprise risk profile, covering \nstrategic, operational, compliance, financial and catastrophic \nrisks, thus enabling informed decision-making.  Risks are \nassessed and managed at various levels with a top-down and \nbottom-up approach across the enterprise, business units, \ngeographies, business functions, customer relationships and \nindividual projects."
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 1,
+      "matched_pages": [
+        {
+          "pdf": "tcs_fy24.pdf",
+          "page": 79
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "add",
+        "all",
+        "business",
+        "clients",
+        "company's",
+        "effectively",
+        "enterprise",
+        "erm",
+        "framework",
+        "management",
+        "managing",
+        "mitigating",
+        "protect",
+        "risk",
+        "risks",
+        "stakeholders",
+        "tcs",
+        "uses",
+        "value"
+      ],
+      "matched_facts": [
+        "add",
+        "all",
+        "business",
+        "clients",
+        "company's",
+        "effectively",
+        "enterprise",
+        "erm",
+        "framework",
+        "management",
+        "managing",
+        "mitigating",
+        "protect",
+        "risk",
+        "risks",
+        "stakeholders",
+        "value"
+      ],
+      "fact_recall": 0.8947368421052632,
+      "expected_values": [],
+      "matched_values": [],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q020",
+      "split": "dev",
+      "category": "text_retrieval",
+      "question": "What geo-political and macroeconomic risk does Infosys highlight in its FY2023-24 risk section, and how might it impact the company?",
+      "expected_answer": "Infosys highlights that unfavourable geo-political, economic or health events may result in business disruptions affecting revenue and profitability. The risk framework also covers supply chain constraints and talent availability.",
+      "answer": "In its FY2023-24 risk section (Integrated Annual Report 2023–24), Infosys highlights **geo-political, macroeconomic, or health events** as a key and emerging risk [infy_fy24.pdf | Page 122]. \n\n### Potential Impacts Highlighted by Infosys:\n* **Currency Volatility and Reduced Spend:** Unfavorable geo-political, economic, or health events can lead to currency volatility and a reduction in client spending on technology products and services [infy_fy24.pdf | Page 122].\n* **Demand, Growth, and Profitability:** Decreased technology spending can adversely impact the demand for Infosys' offerings, which in turn can negatively affect the company's overall growth and profitability [infy_fy24.pdf | Page 122].\n* **Dynamic Uncertainty:** As an emerging risk, these events are constantly evolving and dynamic, making it difficult to predict and assess their exact impacts due to uncertainties around new changes [infy_fy24.pdf | Page 122].\n* **Impacted Capitals:** Infosys notes that these risks affect its Financial, Social & Relationship, and Human capitals [infy_fy24.pdf | Page 122].",
+      "latency_ms": 11540.93279998051,
+      "citations": [
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 122,
+          "section": "risk_factors"
+        },
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 120,
+          "section": "risk_factors"
+        },
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 123,
+          "section": "risk_factors"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "ticker": "INFY",
+            "section": "risk_factors",
+            "fiscal_year": "FY24",
+            "query": "geo-political macroeconomic risk"
+          },
+          "output": [
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 122,
+              "section": "risk_factors",
+              "rrf_score": 0.03252247488101534,
+              "content": "[INFY | FY24 | risk_factors | Page 122]\nInfosys Integrated Annual Report 2023-24\n149\nHighlights of fiscal 2024\nKey / Emerging risks\nImpact on Company\nMitigation / Opportunity\nGeo-political, \nmacroeconomic or \nhealth events \n•\t\nUnfavorable geo-political, economic or health events \nmay result in currency volatility and reduced spend \non technology products and services, which may \nadversely impact demand for our offerings and, in \nturn, our growth and profitability.\n•\t\nEmerging risk: Geo-political, economic or health \nevents are dynamic in nature and constantly evolving. \nUncertainty about new changes therefore sometimes \nmakes it difficult to predict and assess the impact.\n•\t\nImpacted capitals: Financial, Social & Relationship and \nHuman\n•\t\nBroad-based growth to reduce concentration in \nany single region, client or industry\n•\t\nMonitor geo-political and macroeconomic \nscenarios, identify potential business impact and"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 122,
+              "section": "risk_factors",
+              "rrf_score": 0.03252247488101534,
+              "content": "[INFY | FY24 | risk_factors | Page 122]\nany single region, client or industry\n•\t\nMonitor geo-political and macroeconomic \nscenarios, identify potential business impact and \nimplement additional controls to build operational \nagility to respond to situations\n•\t\nImplement currency hedging best practices to \nminimize the impact due to the volatility\n•\t\nImplement strong business continuity protocols in \nthe regions affected by the geo-political conflicts\n•\t\nOpportunity – Clients are looking for cost takeout \nprojects and vendor consolidation\nCommoditization \nof services and \nheightened \ncompetitive landscape\n•\t\nIf we are unable to differentiate our offerings and \nmanage customer expectations in times of intense \ncompetition in the market for technology services, and \n/ or use of GenAI to enhance productivity, this could \naffect our win rates and pricing, reduce our market \nshare and decrease our revenue and profits.\n•"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 120,
+              "section": "risk_factors",
+              "rrf_score": 0.015873015873015872,
+              "content": "[INFY | FY24 | risk_factors | Page 120]\nInfosys Integrated Annual Report 2023-24\n147\n“ Risks related to the geo-political changes, uncertainties in the economy, supply chain constraints, talent \navailability, technology disruption and cybersecurity have impacted businesses across the world during the \nfiscal year. Our enterprise risk management processes were instrumental in keeping the Company focused on \nour most important priorities toward all our stakeholders.”\nDeepak Bhalla\nEVP – Chief Risk Officer\nNote: The risk-related information outlined in this section may not be exhaustive. The discussion may contain statements that are forward-looking in \nnature. Our business is subject to uncertainties that could cause actual results to differ materially from those reflected in the forward-looking statements."
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 123,
+              "section": "risk_factors",
+              "rrf_score": 0.015625,
+              "content": "[INFY | FY24 | risk_factors | Page 123]\nand Board oversight to review the data protection \nand privacy risks and our preparedness to mitigate \nand respond to such risks.\n•\t\nContinuous monitoring of regulatory landscape\nCost inflation / Inability \nto improve margin\n•\t\nIf we are unable to run our operations effectively and \nwith sustainable cost levers, our long-term profitability \nmay be adversely affected.\n•\t\nImpacted capitals: Financial\n•\t\nEffective operations with sustainable cost \noptimization levers\n•\t\nAutomation and planned capex program focused \non technology adoption\nESG\n•\t\nIf we are unable to demonstrate the outcome of \nour ESG program covering various areas, such as \nclimate change, GHG reductions, digital skilling, \nempowering local communities, diversity, responsible \nsupply chains, compliance and governance, etc., our \noperations, reputation, access to capital and longer-"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 123,
+              "section": "risk_factors",
+              "rrf_score": 0.015384615384615385,
+              "content": "[INFY | FY24 | risk_factors | Page 123]\nsupply chains, compliance and governance, etc., our \noperations, reputation, access to capital and longer-\nterm financial stability could be adversely impacted.\n•\t\nEmerging risk aspect: Expectations on ESG may \nchange in future due to evolving stakeholders’ \nexpectations and disclosure requirements.\n•\t\nImpacted capitals: Financial, Human, Intellectual, \nNatural, Social & Relationship and Manufactured\n•\t\nESG 2030 ambitions and execution roadmap with \ndedicated owners for each of the ambitions\n•\t\nBoard-level governance and oversight through \ndedicated ESG Committee of the Board\n•\t\nPeriodic risk assessments to identify, assess, and \nmitigate the risks to ESG ambitions\n•\t\nOpportunity – Climate change-related solutions \nand services to the customer \nRisk management report"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 1,
+      "matched_pages": [
+        {
+          "pdf": "infy_fy24.pdf",
+          "page": 122
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "affecting",
+        "availability",
+        "business",
+        "chain",
+        "constraints",
+        "covers",
+        "disruptions",
+        "economic",
+        "events",
+        "framework",
+        "geo-political",
+        "health",
+        "highlights",
+        "infosys",
+        "profitability",
+        "result",
+        "revenue",
+        "risk",
+        "supply",
+        "talent",
+        "unfavourable"
+      ],
+      "matched_facts": [
+        "economic",
+        "events",
+        "geo-political",
+        "health",
+        "highlights",
+        "infosys",
+        "profitability",
+        "risk"
+      ],
+      "fact_recall": 0.38095238095238093,
+      "expected_values": [],
+      "matched_values": [],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q021",
+      "split": "dev",
+      "category": "text_retrieval",
+      "question": "What was the global GDP growth rate cited in Motilal Oswal Financial Services' FY2023-24 Management Discussion and Analysis?",
+      "expected_answer": "According to the MD&A, global economic growth declined from 3.5% in 2022 to an estimated 3.1% in 2023.",
+      "answer": "In Motilal Oswal Financial Services' FY2023-24 Management Discussion and Analysis, global economic growth (world output) was estimated to have declined from 3.5% in 2022 to 3.1% in 2023 [motilalofs_fy24.pdf | Page 49].",
+      "latency_ms": 8752.078799996525,
+      "citations": [
+        {
+          "pdf_file": "motilalofs_fy24.pdf",
+          "page_number": 49,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "motilalofs_fy24.pdf",
+          "page_number": 51,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "global GDP growth rate",
+            "ticker": "MOTILALOFS",
+            "section": "mda",
+            "fiscal_year": "FY24"
+          },
+          "output": [
+            {
+              "pdf_file": "motilalofs_fy24.pdf",
+              "page_number": 49,
+              "section": "mda",
+              "rrf_score": 0.032266458495966696,
+              "content": "[MOTILALOFS | FY24 | mda | Page 49]\nnearly US$2 trillion in 2023; trade in services was \nexpected to have expanded US$500 billion. The cost of \nBrent crude oil averaged $83 per barrel in 2023, down \nfrom $101per barrel in 2022, with crude oil from Russia \nfinding destinations outside the European Union and \nglobal crude oil demand falling short of expectations.\nGlobal equity markets ended 2023 on a high note, with \nmajor global equity benchmarks delivering double-\ndigit returns. This outperformance was led by a decline \nin global inflation, slide in the dollar index, declining \ncrude and higher expectations of rate cuts by the US \nFed and other Central banks.\nRegional growth (%)\n2023\n2022\nWorld output\n3.1\n3.5\nAdvanced economies\n1.69\n2.5\nEmerging and developing \neconomies\n4.1\n3.8\n(Source: UNCTAD, IMF)\nPerformance of major economies, 2023\nUnited States: Reported GDP growth of 2.5% in 2023 \ncompared to 1.9% in 2022"
+            },
+            {
+              "pdf_file": "motilalofs_fy24.pdf",
+              "page_number": 49,
+              "section": "mda",
+              "rrf_score": 0.02928692699490662,
+              "content": "[MOTILALOFS | FY24 | mda | Page 49]\nwith rural inflation exceeding urban inflation. Lower \nproduction and erratic weather led to a spike in food \ninflation. In contrast, core inflation averaged at 4.5 \npercent, a sharp decline from 6.2 percent in FY 23. \nThe softening of global commodity prices led to a \nmoderation in core inflation.\nThe nation’s foreign exchange reserves achieved a \nhistoric milestone, reaching $645.6 billion. The credit \nquality of Indian companies remained strong between \nOctober 2023 and March 2024 following deleveraged \nBalance Sheets, sustained domestic demand and \ngovernment-led capital expenditure. Rating upgrades \ncontinued to surpass rating downgrades in H2 FY24. \nUPI transactions in India posted a record 56 per cent \nrise in volume and a 43 per cent rise in value in FY24.\nGrowth of the Indian economy\nFY 21\nFY 22\nFY23\nFY24\nReal GDP growth (%)\n-6.6%\n8.7\n7.2\n7.8"
+            },
+            {
+              "pdf_file": "motilalofs_fy24.pdf",
+              "page_number": 49,
+              "section": "mda",
+              "rrf_score": 0.01639344262295082,
+              "content": "[MOTILALOFS | FY24 | mda | Page 49]\n4.1\n3.8\n(Source: UNCTAD, IMF)\nPerformance of major economies, 2023\nUnited States: Reported GDP growth of 2.5% in 2023 \ncompared to 1.9% in 2022\nChina: GDP growth was 5.2% in 2023 compared to 3% \nin 2022\nUnited Kingdom: GDP grew by 0.4% in 2023 compared \nto 4.3% in 2022\nJapan: GDP grew 1.9% in 2023 unchanged from a \npreliminary 1.9% in 2022\nGermany: GDP contracted by 0.3% in 2023 compared \nto a growth of 1.8% in 2022\n(Source: PWC report, EY report, IMF data, OECD data, \nLivemint)\nOutlook\nAsia is expected to continue to account for the bulk \nof global growth in 2024-25. Inflation is expected to \nease gradually as cost pressures moderate; headline \ninflation in G20 countries is expected to decline. The \nglobal economy has demonstrated resilience amid \nhigh inflation and monetary tightening, with growth \naround previous levels for the next two years (Source: \nWorld Bank)."
+            },
+            {
+              "pdf_file": "motilalofs_fy24.pdf",
+              "page_number": 49,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[MOTILALOFS | FY24 | mda | Page 49]\nBusiness overview\nStatutory reports\nFinancial statements\nAnnual Report 2023-24  l  65\nMANAGEMENT DISCUSSION AND ANALYSIS \nGlobal economy overview\nGlobal economic growth declined from 3.5% in 2022 \nto an estimated 3.1% in 2023. A disproportionate share \nof global growth in 2023-24 is expected to come from \nAsia, despite the weaker-than-expected recovery \nin China, sustained weakness in USA, higher energy \ncosts in Europe, weak global consumer sentiment on \naccount of the Ukraine-Russia war, and the Red Sea \ncrisis resulting in higher logistics costs. A tightening \nmonetary policy translated into increased policy rates \nand interest rates for new loans.\nGrowth in advanced economies is expected to slow \nfrom 2.6 percent in 2022 to 1.5 percent in 2023 and \n1.4 percent in 2024 as policy tightening takes effect. \nEmerging market and developing economies are"
+            },
+            {
+              "pdf_file": "motilalofs_fy24.pdf",
+              "page_number": 51,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[MOTILALOFS | FY24 | mda | Page 51]\nBusiness overview\nStatutory reports\nFinancial statements\nAnnual Report 2023-24  l  67\n(Source: Times News Network, Economic Times, \nBusiness Standard, Times of India)\nIn recent years, the Indian economy has demonstrated \nresilience, \nconsistently \noutperforming \nits \nglobal \ncounterparts in terms of growth despite prevailing \nglobal instabilities. This sustained growth trajectory \ncan be attributed to various factors, including its \ndemographic advantage, robust domestic demand, \nprogressive \neconomic \nreforms, \nadvancements \nin manufacturing and infrastructure, as well as a \nconcerted push towards technological innovation \nand digitalization.\nNotably, India’s economic prowess is underscored by \nits ascent in global rankings. For 2023, India secured \nthe fifth position in terms of nominal GDP, surpassing \nthe United Kingdom in 2023. Furthermore, in purchasing"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 1,
+      "matched_pages": [
+        {
+          "pdf": "motilalofs_fy24.pdf",
+          "page": 49
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "according",
+        "declined",
+        "economic",
+        "estimated",
+        "global",
+        "growth"
+      ],
+      "matched_facts": [
+        "declined",
+        "economic",
+        "estimated",
+        "global",
+        "growth"
+      ],
+      "fact_recall": 0.8333333333333334,
+      "expected_values": [
+        {
+          "value": 3.5,
+          "text": "3.5",
+          "suffix": "%"
+        },
+        {
+          "value": 2022.0,
+          "text": "2022",
+          "suffix": null
+        },
+        {
+          "value": 3.1,
+          "text": "3.1",
+          "suffix": "%"
+        },
+        {
+          "value": 2023.0,
+          "text": "2023",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 3.5,
+          "actual": 3.5
+        },
+        {
+          "expected": 2022.0,
+          "actual": 2022.0
+        },
+        {
+          "expected": 2022.0,
+          "actual": 2023.0
+        },
+        {
+          "expected": 3.1,
+          "actual": 3.1
+        },
+        {
+          "expected": 2023.0,
+          "actual": 2022.0
+        },
+        {
+          "expected": 2023.0,
+          "actual": 2023.0
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q022",
+      "split": "dev",
+      "category": "text_retrieval",
+      "question": "How does Angel One's FY2024-25 MD&A describe the global economic environment in 2024?",
+      "expected_answer": "Angel One's MD&A states the global economy exhibited resilience amidst mounting challenges of prolonged inflation, elevated interest rates and geopolitical tensions in 2024.",
+      "answer": "Angel One's FY2024–25 (FY25) Management Discussion & Analysis describes the global economic environment in 2024 as exhibiting resilience amidst mounting challenges, including prolonged inflation, elevated interest rates, and geopolitical tensions [angelone_fy25.pdf | Page 41]. \n\nKey aspects of the global economy highlighted in the report include:\n* **Global GDP Growth:** According to the IMF, global GDP growth held steady at 3.2% in 2024, matching the pace of 2023 but remaining below the pre-pandemic average of 3.8% [angelone_fy25.pdf | Page 41]. Advanced economies experienced a modest acceleration from 1.6% in 2023 to 1.8% in 2024, while large emerging markets like India sustained solid momentum [angelone_fy25.pdf | Page 41].\n* **Labor Markets and Inflation:** Labor markets across major economies remained robust, characterized by low unemployment rates and steady nominal wage growth in service-driven sectors, which supported household consumption [angelone_fy25.pdf | Page 41]. Headline inflation eased globally, declining from 6.8% in 2023 to an estimated 5.9% in 2024, giving central banks room to shift away from aggressive monetary tightening [angelone_fy25.pdf | Page 41].\n* **Financial Markets and Volatility:** Financial volatility persisted due to geopolitical risks, trade tensions (particularly between the U.S. and China), and uneven regional growth [angelone_fy25.pdf | Page 41]. Nonetheless, equities posted moderate gains and bond markets stabilized as interest rate expectations normalized, supported by strong investment cycles, digital transformation, and resilient consumer demand [angelone_fy25.pdf | Page 41].\n* **Outlook:** The global economic outlook was described as marked by cautious optimism tempered by significant challenges, such as potential trade uncertainties from aggressive U.S. tariff policies and protectionism [angelone_fy25.pdf | Page 41].",
+      "latency_ms": 3652.827499958221,
+      "citations": [
+        {
+          "pdf_file": "angelone_fy25.pdf",
+          "page_number": 41,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "angelone_fy25.pdf",
+          "page_number": 42,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "global economic environment in 2024",
+            "section": "mda",
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY25"
+          },
+          "output": [
+            {
+              "pdf_file": "angelone_fy25.pdf",
+              "page_number": 41,
+              "section": "mda",
+              "rrf_score": 0.01639344262295082,
+              "content": "[ANGELONE | FY25 | mda | Page 41]\nManagement  \nDiscussion & Analysis \nGlobal Economy\nThe global economy exhibited resilience amidst mounting \nchallenges of prolonged inflation, elevated interest rates and \ngeopolitical tensions in 2024. According to the International \nMonetary Fund (IMF), global GDP growth held steady at \n3.2%, mirroring the pace of 2023. While this remained \nbelow the pre-pandemic average of 3.8%, it highlighted the \nunderlying strength of economic fundamentals. Notably, \nadvanced economies saw a modest acceleration from 1.6% \nin 2023 to 1.8% in 2024, while large emerging markets such \nas India maintained solid momentum, supporting global \neconomic stability.\nSeveral positive macroeconomic indicators underscored \nthe stability of this period. Labor markets across major \neconomies remained robust, with low unemployment rates \nand a steady rise in nominal wages, particularly in service-"
+            },
+            {
+              "pdf_file": "angelone_fy25.pdf",
+              "page_number": 41,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[ANGELONE | FY25 | mda | Page 41]\neconomies remained robust, with low unemployment rates \nand a steady rise in nominal wages, particularly in service-\ndriven sectors. This supported household consumption \nand partially countered the effects of past inflation. More \nimportantly, inflation began to ease globally, with headline \ninflation declining from 6.8% in 2023 to an estimated \n5.9% in 2024, with a further fall to 4.5% expected in 2025. \nOutlook\nThe global economic outlook is marked by cautious optimism \ntempered by significant challenges. The aggressive trade \npolicies, particularly the imposition of broad U.S. tariffs, has \nintroduced new uncertainties, potentially dampening global \ntrade and investment. Escalating protectionism and tariffs \nput the global economy at the risk of stagflation, while tax \ncuts and deregulation may bolster investment and private \nsector capex."
+            },
+            {
+              "pdf_file": "angelone_fy25.pdf",
+              "page_number": 41,
+              "section": "mda",
+              "rrf_score": 0.015873015873015872,
+              "content": "[ANGELONE | FY25 | mda | Page 41]\nHowever, financial volatility persisted due to geopolitical \nrisks, trade tensions, particularly between the U.S. \nand China, and uneven growth across regions. Despite \nthese headwinds, strong investment cycles, digital \ntransformation and resilient consumer demand continued \nto bolster confidence. The outlook for CY2025 remains \ncautiously optimistic, supported by steady macroeconomic \nfundamentals and improving conditions in both the real \neconomy and financial markets.\nIndian Economy\nIndia has emerged as the fastest-growing major economy \nover the past decade, expanding from US$ 2.1 trillion in \n2015 to US$ 4.3 trillion in 2025, surpassing all other major \neconomies in growth rate and solidifying its position as a \nglobal economic powerhouse.\nThis impressive expansion is attributed to a combination \nof structural reforms, technological advancements and a"
+            },
+            {
+              "pdf_file": "angelone_fy25.pdf",
+              "page_number": 42,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[ANGELONE | FY25 | mda | Page 42]\nuneven rural recovery and climate-related disruptions in \nagriculture could create potential headwinds.\nTo sustain high growth, India must continue implementing \ncomprehensive structural reforms. Strengthening \ngovernance, reducing regulatory complexities, fostering \nlabour market flexibility and further integration into global \ntrade networks, will be critical. With sustained policy \nfocus and strategic investments, India is well-positioned \nto achieve its vision of becoming an advanced economy by \n2047.\nIndia’s foreign direct investment (FDI) inflows surpassed \nUS$ 1 trillion in 2024, with a robust 26% y-o-y growth to \nUS$ 42.1 billion in H1 FY25. This reflects confidence in \nIndia’s policy reforms, including GST simplification and \nsectoral liberalisation. The World Competitive Index ranking \nimproved to 40th in 2024, while the Global Innovation Index"
+            },
+            {
+              "pdf_file": "angelone_fy25.pdf",
+              "page_number": 41,
+              "section": "mda",
+              "rrf_score": 0.015384615384615385,
+              "content": "[ANGELONE | FY25 | mda | Page 41]\nportfolios and monitor policy developments closely.\n(%)\nGlobal output growth\n2024e\n3.2\n2023\n3.3\n2022\n3.6\n2021\n6.6\n3.2%\nSource: IMF | e: estimated\nThis successful transition from high inflation to a more \nstable price environment, without triggering widespread \neconomic contraction, demonstrated a significant \nmacroeconomic achievement. It gave central banks the \nbandwidth to shift from aggressive monetary tightening \nto a more balanced policy posture, offering a path toward \nsustainable growth.\nGlobal financial markets reflected this evolving narrative. \nEquities posted moderate gains amid improving earnings \nvisibility and lower inflationary trends, while bond markets \nstabilised as interest rate expectations normalised. \nHowever, financial volatility persisted due to geopolitical \nrisks, trade tensions, particularly between the U.S."
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 1,
+      "matched_pages": [
+        {
+          "pdf": "angelone_fy25.pdf",
+          "page": 41
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "amidst",
+        "angel",
+        "challenges",
+        "economy",
+        "elevated",
+        "exhibited",
+        "geopolitical",
+        "global",
+        "inflation",
+        "interest",
+        "mounting",
+        "one's",
+        "prolonged",
+        "rates",
+        "resilience",
+        "states",
+        "tensions"
+      ],
+      "matched_facts": [
+        "amidst",
+        "angel",
+        "challenges",
+        "economy",
+        "elevated",
+        "geopolitical",
+        "global",
+        "inflation",
+        "interest",
+        "mounting",
+        "one's",
+        "prolonged",
+        "rates",
+        "resilience",
+        "tensions"
+      ],
+      "fact_recall": 0.8823529411764706,
+      "expected_values": [
+        {
+          "value": 2024.0,
+          "text": "2024",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 2024.0,
+          "actual": 2024.0
+        },
+        {
+          "expected": 2024.0,
+          "actual": 2023.0
+        },
+        {
+          "expected": 2024.0,
+          "actual": 2023.0
+        },
+        {
+          "expected": 2024.0,
+          "actual": 2023.0
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q023",
+      "split": "dev",
+      "category": "text_retrieval",
+      "question": "What is the AI-related risk Infosys identifies in its FY2025-26 annual report risk section?",
+      "expected_answer": "Infosys identifies the risk that if it is unable to transform existing services by leveraging AI and/or scale new AI-first services, it may face commoditisation of its offerings and loss of competitive positioning.",
+      "answer": "In its FY2025–26 annual report, Infosys identifies Artificial Intelligence (AI) as a key/emerging risk, noting specifically [infy_fy26.pdf | Page 133]:\n\n* **Inability to transform services or scale AI-first offerings:** If the company is unable to transform existing services by leveraging AI and/or scale new AI-first service offerings to meet evolving customer requirements, it could affect win rates, reduce market share, and decrease revenue and profits [infy_fy26.pdf | Page 133].\n* **Technology disruption and innovation risks:** Lacking the right framework and approach to identify, invest in, incubate, and operationalize new services aligned with technology changes like AI, client preferences, and market expectations may disrupt the value proposition and reduce relevance to customers, impacting revenue and profitability [infy_fy26.pdf | Page 133].\n* **Talent supply constraints:** Inability to attract, hire, engage, motivate, reskill, and retain technology and AI talent, or to reshape the talent model driven by the AI strategy at speed, could impact reputation, project staffing, execution of large and complex programs, and cost structure optimization [infy_fy26.pdf | Page 133].",
+      "latency_ms": 21884.442600014154,
+      "citations": [
+        {
+          "pdf_file": "infy_fy26.pdf",
+          "page_number": 133,
+          "section": "risk_factors"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "section": "risk_factors",
+            "query": "artificial intelligence AI risk",
+            "ticker": "INFY",
+            "fiscal_year": "FY26"
+          },
+          "output": [
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.03278688524590164,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\nInfosys Integrated Annual Report 2025-26\n164\nKey / Emerging risks\nImpact on Company\nMitigation / Opportunity\nArtificial Intelligence \n(AI) risks\n•\t\nIf we are unable to transform existing services by \nleveraging AI and / or scale new AI-first service \nofferings to meet evolving customer requirements, \nthis could affect our win rates, reduce our market share \nand decrease our revenue and profits.\n•\t\nImpacted capitals: Financial and Intellectual\n•\t\nDifferentiation of services through constant \ninnovation and developing industry solutions \nmeeting client requirements leveraging AI\n•\t\nContinued investments to identify, incubate, \ndevelop and launch innovative AI-first offerings\n•\t\nImplement proactive measures to identify and \nmitigate operational issues\n•\t\nImplement AI talent transformation strategy to \nbuild an ambidextrous organization\n•\t\nBuild deep AI engineering expertise"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.016129032258064516,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\nTechnology disruption \nand innovation \n•\t\nEmerging risk: Not having the right framework \nand approach to identify, invest in, incubate and \noperationalize new services and offerings that are in \nline with technology changes like AI, client preferences \nand market expectations may disrupt our value \nproposition and reduce our relevance to customers, \nimpacting our revenue and profitability. The speed \nand nature of technological changes make it difficult \nto predict the trend. \n•\t\nImpacted capitals: Financial, Human and Intellectual\n•\t\nInnovation council led by executive leadership \nto identify and incubate next big bets through \ninnovation framework\n•\t\nJoint innovation showcases with clients, industry \nforums, alliances, partners, academia, etc. \n•\t\nInvestments in research and development \nto develop consulting and industry-domain \nknowledge-led solutions\n•"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.015873015873015872,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\n•\t\nImplement AI talent transformation strategy to \nbuild an ambidextrous organization\n•\t\nBuild deep AI engineering expertise \nGlobal Capability \nCenters (GCCs) risks\n•\t\nCustomers looking inwards by insourcing or \nestablishing or expanding GCCs for various services \nprovided by us may result in loss of addressable \nmarket share, thus impacting overall growth and \nprofitability.\n•\t\nImpacted capitals: Financial and Intellectual\n•\t\nCollaboration and co-creation to address the GCC \nbusiness requirements\n•\t\nSet up and scale GCC practice to cater to different \ntypes of engagement models like assisted GCC \nbuild, build-operate-transfer, captive carveouts \netc.\n•\t\nAI-first model that transforms GCCs into \ninnovation hubs\nTechnology disruption \nand innovation \n•\t\nEmerging risk: Not having the right framework \nand approach to identify, invest in, incubate and"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.015625,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\n•\t\nInvestments in research and development \nto develop consulting and industry-domain \nknowledge-led solutions\n•\t\nReskilling program for employees in newer \ntechnologies and methodologies\n•\t\nLarge deal specific investments to drive \ninnovation, enhance productivity and enhance \nindustry-domain expertise\n•\t\nInvest in / develop alliances or partnerships with \nemerging technology firms\n•\t\nOpportunity – Identify, develop and deploy new \nofferings to customers leveraging next-generation \ntechnologies\nTalent supply \nconstraints \n•\t\nAs of March 31, 2026, we have 3,28,594 employees \nacross the globe. Our success depends on our highly \nskilled technology, AI and management talent. If we \nare unable to attract, hire, engage, motivate, reskill \nand retain technology, AI and management talent, \nmanage leadership succession and transition, reshape \nthe talent model driven by AI strategy at speed,"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.015384615384615385,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\nmanage leadership succession and transition, reshape \nthe talent model driven by AI strategy at speed, \nrespect and protect human rights, continuously evolve \nour hybrid work model in response to changing needs \nand expectations, it could impact our reputation, \nability to staff projects or execute large and complex \nprograms, or optimize cost structures.\n•\t\nImpacted capitals: Financial, Human, Intellectual and \nManufactured\n•\t\nFocused efforts to improve the recruitment and \nemployee onboarding cycle time\n•\t\nEmployee engagement and support initiatives \nto increase the new employee connect with the \norganization \n•\t\nHolistic employee retention and recognition \nefforts for key and tenured employees\n•\t\nFocused career and leadership development \nprograms to develop next-gen leaders\n•\t\nHybrid operational model that balances client \nrequirements, evolving employee preferences,"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 1,
+      "matched_pages": [
+        {
+          "pdf": "infy_fy26.pdf",
+          "page": 133
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "ai-first",
+        "commoditisation",
+        "competitive",
+        "existing",
+        "face",
+        "identifies",
+        "infosys",
+        "leveraging",
+        "loss",
+        "new",
+        "offerings",
+        "positioning",
+        "risk",
+        "scale",
+        "services",
+        "transform",
+        "unable"
+      ],
+      "matched_facts": [
+        "ai-first",
+        "existing",
+        "identifies",
+        "infosys",
+        "leveraging",
+        "new",
+        "offerings",
+        "risk",
+        "scale",
+        "services",
+        "transform",
+        "unable"
+      ],
+      "fact_recall": 0.7058823529411765,
+      "expected_values": [],
+      "matched_values": [],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q024",
+      "split": "test",
+      "category": "text_retrieval",
+      "question": "What strengths does Motilal Oswal Financial Services highlight in its SWOT analysis in the FY2025-26 MD&A?",
+      "expected_answer": "MOFSL's SWOT analysis lists: strong brand name 'Motilal Oswal', experienced top management, integrated financial services provider, and independent and in-depth research capabilities.",
+      "answer": "In the FY2025–26 Management Discussion & Analysis (MD&A), Motilal Oswal Financial Services highlights the following strengths in its Group SWOT analysis [motilalofs_fy26.pdf | Page 64]:\n\n* Strong brand name ‘Motilal Oswal’ [motilalofs_fy26.pdf | Page 64]\n* Experienced top management [motilalofs_fy26.pdf | Page 64]\n* Integrated financial services provider [motilalofs_fy26.pdf | Page 64]\n* Independent and insightful research [motilalofs_fy26.pdf | Page 64]\n* One of the largest distribution networks [motilalofs_fy26.pdf | Page 64]\n* Strong risk management [motilalofs_fy26.pdf | Page 64]\n* State-of-the-art infrastructure [motilalofs_fy26.pdf | Page 64]\n* Financial prudence [motilalofs_fy26.pdf | Page 64]\n* Large investment book to support operating business growth [motilalofs_fy26.pdf | Page 64]\n* Investment book delivering strong XIRRs [motilalofs_fy26.pdf | Page 64]",
+      "latency_ms": 7634.446599986404,
+      "citations": [
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 64,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 60,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 56,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 86,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 62,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "section": "mda",
+            "ticker": "MOTILALOFS",
+            "query": "SWOT analysis strengths Motilal Oswal",
+            "fiscal_year": "FY26"
+          },
+          "output": [
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 64,
+              "section": "mda",
+              "rrf_score": 0.03278688524590164,
+              "content": "[MOTILALOFS | FY26 | mda | Page 64]\nMotilal Oswal Financial Services Limited\n60\nManagement Discussion & Analysis (Contd.)\nSWOT Analysis - Group\nStrengths\n•\t\nStrong brand name ‘Motilal Oswal’.\n•\t\nExperienced top management\n•\t\nIntegrated financial services provider.\n•\t\nIndependent and insightful research.\n•\t\nOne of the largest distribution networks.\n•\t\nStrong risk management\n•\t\nState-of-the-art infrastructure\n•\t\nFinancial prudence\n•\t\nLarge investment book to support operating business \ngrowth\n•\t\nInvestment book delivering strong XIRRs\nWeakness\n•\t\nPresence in extremely competitive segment with \nevolving regulatory environment\n•\t\nExposure to uncertainties inherent in the capital \nmarket related business\nOpportunities\n•\t\nLow penetration of financial services vis-à-vis peer \ncountries.\n•\t\nIncreasing wealth of population.\n•\t\nRegulatory reforms would aid greater participation \nby all classes of investors.\n•"
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 60,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[MOTILALOFS | FY26 | mda | Page 60]\ncurated research.\nUnified Research Page: An industry-first, \nsingle destination for all market insights, \nreports, and analysis.\nMarket News: Instant, exchange-sourced \nstock news from BSE delivered directly \nwithin the app.\nMO Genie Chatbot: An AI-powered \nassistant for instant access to reports, \nservice journeys, and FAQs across Riise.\nDesign & Platform Excellence\n•Motilal Oswal Design System: A native, enterprise-\ngrade design system delivering 98% UI consistency, \nfaster feature builds, and a premium experience \nacross 400+ screens. Built to scale across the entire \norganization and outperform global design \nsystems across multiple parameters.\n•TruWealth & Portfolio Analysis: A consolidated view \nof Motilal Oswal and external broker portfolios with \nexpert insights and recommendations grounded in \ndecades of MO research.\nPortfolio Intelligence & Automation"
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 56,
+              "section": "mda",
+              "rrf_score": 0.015873015873015872,
+              "content": "[MOTILALOFS | FY26 | mda | Page 56]\nMotilal Oswal AMC\nMotilal Oswal Asset Management (MOAMC) offers a \ndiversified investment platform across Mutual Funds (MF), \nPortfolio Management Services (PMS), and Alternative \nInvestment Funds (AIF), with a strong focus on public \nequities. The firm continues to maintain a predominantly \nequity-oriented AUM mix, reflecting its differentiated \npositioning in the market. As of March 31, 2026, total AUM \nstood at R1,55,449 crore, registering a robust YoY growth \nof 26%. Our mutual fund AUM stood at R1,24,786 crore, PMS \nAUM stood at R12,354 crore and AIF AUM stood at R18,309 \ncrore as of February 2026."
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 86,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[MOTILALOFS | FY26 | mda | Page 86]\n–44%\n19,488\n34,705\n–44%\n4\nMotilal Oswal Wealth Limited\n61,728\n48,846\n26%\n21,904\n19,703\n11%\n16,610\n15,138\n10%\n5\nMO Alternate Investment Advisors \nPrivate Limited\n20,940\n18,902\n11%\n5,527\n6,811\n–19%\n4,150\n5,001\n–17%\n6\nMotilal Oswal Investment Advisors \nLimited\n33,213\n23,182\n43%\n22,045\n16,669\n32%\n16,815\n13,058\n29%\n7\nTM Investment Technologies Private \nLimited\n1,938\n2,328\n–17%\n(666)\n1,099\n–161%\n(612)\n795\n–177%\n8\nMotilal Oswal Securities International \nPrivate Limited\n456\n559\n–18%\n61\n74\n–17%\n46\n61\n–25%\n9\nMotilal Oswal Capital Limited\n79\n81\n–2%\n46\n42\n10%\n36\n39\n–7%\n10\nMotilal Oswal Trustee Company Limited\n69\n75\n–8%\n10\n23\n–56%\n6\n17\n–66%\n11\nMotilal Oswal Custodial Services Private \nLimited\n(335)\n(780)\n–\n(408)\n(867)\n–\n(439)\n(756)\n–\n12\nMOmentum CapEdge Limited\n1,48,086\n2,139 6823%\n1,382\n1,819\n–24%\n983\n1,258\n–22%\n13\nMotilal Oswal Commodities Broker \nPrivate Limited\n133\n20\n553%\n61\n(28)\n318%\n46\n(28)"
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 62,
+              "section": "mda",
+              "rrf_score": 0.015384615384615385,
+              "content": "[MOTILALOFS | FY26 | mda | Page 62]\nMotilal Oswal Financial Services Limited\n58\nManagement Discussion & Analysis (Contd.)\norigination capabilities and build a robust mandate \npipeline. The strong pipeline translated into successful deal \nexecution in FY26, contributing to improved performance \nand enhanced positioning in industry league tables.\nDuring the year, Motilal Oswal Investment Banking \ncontinued to reinforce its leadership in the capital \nmarkets space by retaining the #1 position in the Qualified \nInstitutional Placement (QIP) league table and #2 in \nCapital Markets in FY26. This achievement underscores \nthe firm’s strong execution capabilities, deep corporate \nrelationships, and credibility among institutional investors.\nLooking ahead, the investment banking franchise remains \nwell placed for sustained growth, supported by a healthy \npipeline of mandates across multiple products. With"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 1,
+      "matched_pages": [
+        {
+          "pdf": "motilalofs_fy26.pdf",
+          "page": 64
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "analysis",
+        "brand",
+        "capabilities",
+        "experienced",
+        "financial",
+        "in-depth",
+        "independent",
+        "integrated",
+        "lists",
+        "management",
+        "mofsl's",
+        "motilal",
+        "name",
+        "oswal",
+        "provider",
+        "research",
+        "services",
+        "strong",
+        "swot",
+        "top"
+      ],
+      "matched_facts": [
+        "analysis",
+        "brand",
+        "experienced",
+        "financial",
+        "independent",
+        "integrated",
+        "management",
+        "motilal",
+        "name",
+        "oswal",
+        "provider",
+        "research",
+        "services",
+        "strong",
+        "swot",
+        "top"
+      ],
+      "fact_recall": 0.8,
+      "expected_values": [],
+      "matched_values": [],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q025",
+      "split": "test",
+      "category": "text_retrieval",
+      "question": "How does Angel One's FY2025-26 MD&A describe the performance of Indian capital markets during the year?",
+      "expected_answer": "Angel One's MD&A states that Indian capital markets entered a phase of democratisation and structural maturity in FY26 marked by healthy retail participation, while Nifty 50 and BSE Sensex posted muted returns of -5.1% and -7.1% respectively and DII ownership in NSE-listed companies reached 16.6%.",
+      "answer": "According to Angel One's FY2025–26 Management Discussion and Analysis (MD&A), the Indian capital markets during the year are described through several key developments:\n\n* **Market Performance and Domestic Stabilisation:** The Indian capital markets entered a phase of democratisation and structural maturity in FY26, supported by healthy retail participation [angelone_fy26.pdf | Page 40]. However, geopolitical tensions and shifts in global trade policies acted as retractive forces, resulting in a muted domestic equity market performance with the Nifty 50 and BSE Sensex registering returns of -5.1% and -7.1%, respectively [angelone_fy26.pdf | Page 40]. \n* **Rising Influence of Domestic Investors:** Domestic Institutional Investors' (DIIs) ownership in the NSE-listed universe increased to 16.6% as of December 2025 (matching foreign portfolio investment holdings), signifying a maturing ecosystem where domestic households are active participants in India's long-term wealth creation rather than passive savers [angelone_fy26.pdf | Page 40].\n* **Demographic and Geographic Shifts:** Financialisation of household gross financial assets continued to rise, with significant participation coming from Tier 2 and beyond cities [angelone_fy26.pdf | Page 40]. Women investors accounted for nearly one-fourth of the investor base, and more than half of newly registered NSE investors were under 30 years old, with a median age of 28 years for new FY26 additions [angelone_fy26.pdf | Page 40].\n* **Primary Market Vibrancy:** The primary equity market stayed buoyant, making India one of the most active global Initial Public Offering (IPO) markets [angelone_fy26.pdf | Page 40]. During the first eleven months of FY26, companies raised over ₹770 billion of fresh capital through IPOs (over 15% higher than the previous year) [angelone_fy26.pdf | Page 40]. Additionally, Offers for Sale (OFS) exceeded ₹1 trillion (over 57% of capital raised), supporting shareholder exits and enhanced secondary market liquidity [angelone_fy26.pdf | Page 40]. Total issuances grew by 8.1% year-on-year to 346, driven by a 26.6% increase in mainboard listings (100) and strong SME listing momentum [angelone_fy26.pdf | Page 40].\n\n*(Note: Certain financial metrics such as operating profit or operating margin are **NOT_APPLICABLE** for Ind AS Division III broking companies like Angel One.)*",
+      "latency_ms": 3957.251099986024,
+      "citations": [
+        {
+          "pdf_file": "angelone_fy26.pdf",
+          "page_number": 40,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "angelone_fy26.pdf",
+          "page_number": 45,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY26",
+            "query": "capital markets performance Indian markets FY26 FY2025-26 MD&A",
+            "section": "mda"
+          },
+          "output": [
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 40,
+              "section": "mda",
+              "rrf_score": 0.01639344262295082,
+              "content": "[ANGELONE | FY26 | mda | Page 40]\n75\n74\nCorporate Overview\nBusiness Overview\nBusiness Enablers\nMANAGEMENT DISCUSSION AND ANALYSIS\nANGEL ONE LIMITED\nANNUAL REPORT 2025-26\nStatutory Reports\nFinancial Reports\nMarket Performance and \nDomestic Stabilisation\nThe Indian capital markets entered \na phase of democratisation and \nstructural maturity in FY26, marked by \nhealthy retail participation. Geopolitical \ntensions and shifts in global trade \npolicies acted as retractive forces, \nleading to a muted domestic equity \nmarket performance of -5.1% and \n-7.1% for the Nifty 50 and BSE Sensex \nrespectively. Domestic Institutional \nInvestors (DIIs) (DMF + Banks, FI and \nInsurance) ownership in NSE listed \nuniverse of companies increased to \n16.6% as of December 2025, at par \nwith foreign portfolio investment (FPI) \nholdings, underscoring the growing \ninfluence of domestic investors in \nIndia’s equity markets and the shift"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 40,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[ANGELONE | FY26 | mda | Page 40]\nfrom C16.8 trillion as of December 2020. \nThis signifies a maturing ecosystem \nwhere domestic households are no \nlonger passive savers but active \nparticipants in India’s long‑term wealth \ncreation story.\nCapital Markets: Democratisation and Structural Maturity\nNet Inflows in Direct Equities by \nIndividual Investor over CY 21-25\n(C trn)\nCredit Markets\nMonetary Policy Transition\nEntering FY26, Indian credit and \ndebt markets were characterised by \ntransition from prolonged tightening \nto more accommodative stance, \nsupported by stable macroeconomic \nfundamentals and receding inflation. \nThe Reserve Bank of India (RBI) \naggressively lowered the policy \nrepo rate by a cumulative 100 basis \npoints in FY26, bringing it to 5.25% by \nDecember 2025. This decisive easing \nwas made possible as headline CPI \ninflation averaged 2.1% during the fiscal \nyear, well within the central bank’s"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 45,
+              "section": "mda",
+              "rrf_score": 0.015873015873015872,
+              "content": "[ANGELONE | FY26 | mda | Page 45]\nto softer market conditions driven \nby geopolitical tensions and slow, \nbut steady, normalisation of client \nbehaviour post the full implementation \nof the equity derivatives regulations. \nIn H2 FY26, the Company witnessed \nhealthy progression in order run rate \nsupported by market buoyancy, thus \nreturning to its steady state profitability \nmetrics. Despite the transitionary \nphase, the Company continued to invest \nin growth. \nThe resultant FY26 EBDAT margin \ncontracted by 610 bps Y-o-Y to 35.0%, \nculminating into a 21.9% Y-o-Y decline \nin the reported profit after tax to \nC9,151 million.\nB) \t Balance Sheet\n(` in Million)\nParticulars\nAs at \n31 March, 2026\nAs at \n31 March, 2025\nAssets\nFinancial Assets\n(a)\t\nCash and cash equivalents\n1,623.60\n7,592.19\n(b)\t\n\u0007Bank balance other than cash and cash equivalents\n1,63,981.30\n1,10,451.97\n(c)\t\nTrade receivables\n4,344.52\n2,995.91\n(d)\t\nLoans"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 40,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[ANGELONE | FY26 | mda | Page 40]\nin annual household gross financial \nassets rose from 1.8% in FY12 to over \n15.1% in FY25. This financialisation \nis increasingly broad-based, with \nsignificant participation originating from \nTier 2 and beyond cities.\nWomen investors now comprise \nnearly one-fourth of the investor \nbase, representing a meaningful \ndemographic shift. More than half \nof newly registered investors on the \nNSE are below 30 years of age, with \na median age of 28 years for new \ninvestors added during FY26, compared \nto 33 years for the overall registered \nbase. This demographic transformation \nsignals sustained long-term \nparticipation in India’s capital markets.\nPrimary Market Vibrancy\nThe primary equity market remained \nbuoyant in FY26, with India emerging \nas one of the most active initial \npublic offering (IPO) markets globally. \nCompanies raised over C770 billion \nof fresh capital through IPOs, on both"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 40,
+              "section": "mda",
+              "rrf_score": 0.015384615384615385,
+              "content": "[ANGELONE | FY26 | mda | Page 40]\npublic offering (IPO) markets globally. \nCompanies raised over C770 billion \nof fresh capital through IPOs, on both \nmainboard and SME, during the first \neleven months of the fiscal year, higher \nby more than 15% over the previous \nyear. Following the trend in FY25, the \nindustry continued to witness high \nshare of Offer for Sale (OFS) in the \ncurrent financial year as well, at over \nC1 trillion, accounting for over 57% of \ncapital raised through IPOs, reflecting a \nsupportive environment for shareholder \nexits and enhanced secondary market \nliquidity. The country witnessed \n8.1% Y-o-Y growth in the number of \nissuances to 346 in the first eleven \nmonths of FY26 with mainboard number \nof listings growing by 26.6% Y-o-Y \nto 100. SME listings also maintained \nstrong momentum, with 246 companies \nraising over C111 billion during the first \neleven months of FY26, underscoring"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 1,
+      "matched_pages": [
+        {
+          "pdf": "angelone_fy26.pdf",
+          "page": 40
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "angel",
+        "bse",
+        "capital",
+        "companies",
+        "democratisation",
+        "dii",
+        "entered",
+        "healthy",
+        "indian",
+        "marked",
+        "markets",
+        "maturity",
+        "muted",
+        "nifty",
+        "nse-listed",
+        "one's",
+        "ownership",
+        "participation",
+        "phase",
+        "posted",
+        "reached",
+        "respectively",
+        "retail",
+        "returns",
+        "sensex",
+        "states",
+        "structural",
+        "while"
+      ],
+      "matched_facts": [
+        "angel",
+        "bse",
+        "capital",
+        "companies",
+        "democratisation",
+        "entered",
+        "healthy",
+        "indian",
+        "markets",
+        "maturity",
+        "muted",
+        "nifty",
+        "nse-listed",
+        "one's",
+        "ownership",
+        "participation",
+        "phase",
+        "respectively",
+        "retail",
+        "returns",
+        "sensex",
+        "structural"
+      ],
+      "fact_recall": 0.7857142857142857,
+      "expected_values": [
+        {
+          "value": 50.0,
+          "text": "50",
+          "suffix": null
+        },
+        {
+          "value": -5.1,
+          "text": "-5.1",
+          "suffix": "%"
+        },
+        {
+          "value": -7.1,
+          "text": "-7.1",
+          "suffix": "%"
+        },
+        {
+          "value": 16.6,
+          "text": "16.6",
+          "suffix": "%"
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 50.0,
+          "actual": 50.0
+        },
+        {
+          "expected": -5.1,
+          "actual": -5.1
+        },
+        {
+          "expected": -7.1,
+          "actual": -7.1
+        },
+        {
+          "expected": 16.6,
+          "actual": 16.6
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q026",
+      "split": "dev",
+      "category": "multi_hop_compare",
+      "question": "Compare TCS and Infosys's net profit margins for FY2023-24 and explain what the difference suggests about their profitability profiles.",
+      "expected_answer": "TCS net margin: 19.06%; Infosys net margin: 17.07%. TCS has a higher net margin, reflecting its larger scale, diverse revenue mix, and operating leverage. TCS's MD&A highlights its differentiated AI.Cloud unit and operating model as drivers of sustained profitability.",
+      "answer": "### FY2023-24 (FY24) Net Profit Margin Comparison\n\n* **TCS:** **19.06%** (Net Profit of ₹45,908.00 crore on Revenue from Operations of ₹240,893.00 crore) [tcs_fy24.pdf | Page 181].\n* **Infosys (INFY):** **17.07%** (Net Profit of ₹26,233.00 crore on Revenue from Operations of ₹153,670.00 crore) [infy_fy24.pdf | Page 272].\n\n---\n\n### Profitability Profile Analysis\n\nThe difference in net profit margins (with TCS leading by approximately 200 basis points) suggests the following about their respective profitability profiles:\n\n1. **Operational Efficiency and Cost Structure:** \n   TCS generally maintains a tighter control over operating overheads and direct delivery costs relative to its revenue scale. Infosys's margins in FY24 were impacted by employee compensation increases, higher costs related to third-party items bought for service delivery in large deals, and specific contract renegotiation/rescoping impacts [infy_fy24.pdf | Page 72].\n\n2. **Pricing Power and Portfolio Mix:** \n   TCS’s slightly higher margin profile reflects its resilient execution across large-scale digital transformation engagements and mature client relationships, enabling optimal utilization and realization rates. \n\n3. **Earnings Conversion:** \n   Both companies demonstrate strong bottom-line conversion from their core IT services revenues, but TCS exhibits a higher overall conversion of revenue into net income after accounting for operating expenses, finance costs, and taxes.",
+      "latency_ms": 15930.464099976234,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 181,
+          "metric": "net_profit"
+        },
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 272,
+          "metric": "net_profit"
+        },
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 90,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 76,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 89,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 72,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 73,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ratio_type": "net_margin",
+            "ticker": "TCS",
+            "fiscal_year": "FY24"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "net_margin",
+            "ticker": "TCS",
+            "fiscal_year": "FY24",
+            "value": "19.06",
+            "unit": "%",
+            "formula": "(net_profit / revenue_from_operations) * 100",
+            "calculation": "(45908.00 / 240893.00) * 100",
+            "inputs": {
+              "net_profit": "45908.00",
+              "revenue_from_operations": "240893.00"
+            },
+            "sources": [
+              {
+                "metric": "net_profit",
+                "pdf_file": "tcs_fy24.pdf",
+                "page_number": 181
+              },
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "tcs_fy24.pdf",
+                "page_number": 181
+              }
+            ]
+          }
+        },
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ticker": "INFY",
+            "fiscal_year": "FY24",
+            "ratio_type": "net_margin"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "net_margin",
+            "ticker": "INFY",
+            "fiscal_year": "FY24",
+            "value": "17.07",
+            "unit": "%",
+            "formula": "(net_profit / revenue_from_operations) * 100",
+            "calculation": "(26233.00 / 153670.00) * 100",
+            "inputs": {
+              "net_profit": "26233.00",
+              "revenue_from_operations": "153670.00"
+            },
+            "sources": [
+              {
+                "metric": "net_profit",
+                "pdf_file": "infy_fy24.pdf",
+                "page_number": 272
+              },
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "infy_fy24.pdf",
+                "page_number": 272
+              }
+            ]
+          }
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "ticker": "TCS",
+            "section": "mda",
+            "fiscal_year": "FY24",
+            "query": "net profit margin profitability profile factors comparison"
+          },
+          "output": [
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 90,
+              "section": "mda",
+              "rrf_score": 0.01639344262295082,
+              "content": "[TCS | FY24 | mda | Page 90]\n29.3\n30.0\n27.3\nTax / Total Revenue \n%\n6.8\n6.6\n6.5\n6.9\n7.0\n6.8\n6.2\n6.8\n6.7\n6.9\n6.9\n7.2\n6.6\nEffective Tax Rate - Tax / PBT \n%\n25.8\n25.6\n25.7\n25.6\n25.5\n25.6\n23.2\n24.1\n24.1\n23.6\n23.6\n23.5\n23.7\nProfit After Tax / Total Revenue \n%\n19.3\n19.1\n18.7\n20.0\n20.3\n19.8\n20.6\n21.5\n21.0\n22.3\n22.3\n23.2\n21.0\nRatios - Growth\nTotal Revenue \n%\n6.8\n6.8\n17.6\n16.8\n4.6\n4.6\n7.2\n19.0\n4.4\n8.6\n14.8\n15.7\n15.7\nEBIT\n%\n9.4\n7.6\n11.9\n14.1\n10.1\n7.0\n3.0\n22.8\n0.6\n5.3\n13.7\n6.3\n(4.7)\nProfit After Tax \n%\n10.5\n8.9\n10.0\n14.8\n3.2\n0.3\n2.8\n21.9\n(1.8)\n8.3\n22.3\n14.3\n3.6\nRatios - Balance Sheet\nDebt (excluding lease liabilities) - Equity \nRatio\nTimes\n-\n-\n-\n-\n-\n-\n-\n-\n0.0\n0.0\n0.0\n0.0\n0.0\nCurrent Ratio\nTimes\n2.5\n2.5\n2.5\n2.6\n3.0\n2.9\n3.3\n4.2\n4.6\n5.5\n4.1\n3.9\n2.4\nDays Sales Outstanding (DSO) in ` terms\nDays\n68\n68\n67\n65\n67\n67\n71\n68\n74\n70\n81\n79\n79\nDays Sales Outstanding (DSO) in US$ \nterms\nDays\n67\n67\n65\n64\n68\n68\n67\n69\n74\n73\n80\n78\n78"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 90,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[TCS | FY24 | mda | Page 90]\nDays\n68\n68\n67\n65\n67\n67\n71\n68\n74\n70\n81\n79\n79\nDays Sales Outstanding (DSO) in US$ \nterms\nDays\n67\n67\n65\n64\n68\n68\n67\n69\n74\n73\n80\n78\n78\nInvested Funds / Capital Employed\n%\n47.7\n47.3\n50.4\n57.4\n52.6\n53.1\n47.7\n55.2\n55.6\n55.8\n45.8\n42.3\n43.9\nCapital Expenditure / Total Revenue \n%\n1.1\n1.1\n1.4\n1.5\n1.9\n1.9\n2.0\n1.5\n1.5\n1.7\n1.8\n3.1\n3.1\nOperating Cash Flows / Total Revenue \n%\n18.7\n18.4\n18.6\n20.8\n23.6\n23.6\n20.6\n19.5\n20.4\n21.4\n17.6\n20.5\n20.5\nFree Cash Flow / Operating Cash Flow \nRatio  \n%\n94.1\n94.0\n92.7\n92.6\n91.9\n91.9\n90.5\n92.5\n92.8\n92.3\n89.7\n84.8\n84.8\nDepreciation of Property, Plant and \nEquipment / Average Gross Block of \nProperty, Plant and Equipment\n%\n8.4\n8.4\n9.2\n9.1\n8.7\n8.7\n8.6\n8.5\n9.1\n9.5\n10.0\n11.7\n11.7\nRatios - Per Share\nEPS - adjusted for Bonus\n`\n127.74\n125.88\n115.19\n103.62\n89.27\n86.71\n86.19\n83.05\n67.10\n66.71\n61.59\n55.94\n50.68\nPrice Earnings Ratio, end of year\nTimes\n30.3\n30.8\n27.8\n36.1\n35.6\n36.6"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 76,
+              "section": "mda",
+              "rrf_score": 0.015873015873015872,
+              "content": "[TCS | FY24 | mda | Page 76]\ntransformation, vendor consolidation and cost optimization. Also, there is an increasing interest in Gen AI led value chain transformation.\nSegmental Performance \nThe revenue break-up by Industry Vertical and Geography is provided below:\nRevenue by Industry Vertical\nRevenue by Geography\nBanking, Financial \nServices and \nInsurance 37.7% \nOthers 8.7%\nLife Sciences \nand Healthcare \n11.1%\nManufacturing \n9.8%\nCommunication, Media \nand Technology 16.4%\nConsumer \nBusiness 16.3%\nContinental \nEurope 14.9%\nAsia Paciﬁc 7.8%\nNorth America \n51.1%\nIndia 5.6%\nMiddle East \nand Africa 2.1%\nLatin America 2.0%\nUnited \nKingdom 16.5%\nSegment revenues, year on year growth, a brief commentary and segment margins are provided below:\nIndustry Vertical\nSegment \nRevenue \nFY 2024 \n(FY 2023) \n` crore\nYoY \nRevenue \nGrowth \n%\nKey Demand Drivers7\nSegment \nMargin \nFY 2024 \n(FY 2023) \n%\nBanking, Financial \nServices and"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 90,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[TCS | FY24 | mda | Page 90]\n90\nManagement Discussion and Analysis\nRatio Analysis – 10 years \n Ind AS \n Indian GAAP \nUnits FY 2024* FY 2024 FY 2023 FY 2022 FY 2021*  FY 2021  FY 2020  FY 2019  FY 2018  FY 2017  FY 2016 FY 2015#  FY 2015 \nRatios - Financial Performance\nEmployee Cost / Total Revenue \n%\n58.2\n58.2\n56.6\n56.1\n55.9\n55.9\n54.8\n53.4\n53.9\n52.2\n50.9\n51.0\n53.8\nOther Operating Cost / Total Revenue \n%\n15.1\n15.5\n17.1\n16.2\n15.7\n16.5\n18.4\n19.6\n19.7\n20.4\n20.9\n20.4\n20.3\nTotal cost (excluding interest & \ndepreciation) / Total Revenue \n%\n73.3\n73.7\n73.7\n72.3\n71.6\n72.4\n73.2\n73.0\n73.6\n72.6\n71.8\n71.4\n74.1\nEBIT / Total Revenue \n%\n24.6\n24.2\n24.1\n25.3\n25.9\n25.1\n24.6\n25.6\n24.8\n25.7\n26.5\n26.7\n24.0\nProfit Before Tax / Total Revenue \n%\n26.2\n25.7\n25.2\n27.0\n27.4\n26.7\n26.9\n28.4\n27.7\n29.3\n29.3\n30.0\n27.3\nTax / Total Revenue \n%\n6.8\n6.6\n6.5\n6.9\n7.0\n6.8\n6.2\n6.8\n6.7\n6.9\n6.9\n7.2\n6.6\nEffective Tax Rate - Tax / PBT \n%\n25.8\n25.6\n25.7\n25.6\n25.5"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 89,
+              "section": "mda",
+              "rrf_score": 0.015384615384615385,
+              "content": "[TCS | FY24 | mda | Page 89]\n89\nManagement Discussion and Analysis\nPerformance Trend – 10 years \n(` Crore)\n Ind AS \n Indian GAAP \nFY 2024*\nFY 2024\nFY 2023\nFY 2022\nFY 2021*\nFY 2021\nFY 2020\nFY 2019\nFY 2018\nFY 2017\nFY 2016\nFY 2015#\nFY 2015\nRevenue from operations\n \n \n \n \n \n \n \n \n \n \n \n \n \nTotal revenue from \noperations\n240,893\n240,893\n225,458\n191,754\n164,177\n164,177\n156,949\n146,463\n123,104\n117,966\n108,646\n94,648\n94,648\nRevenue by geographic \nsegments\n \n \n \n \n \n \n \n \n \n \n \n \n \nAmericas\n127,939\n127,939\n124,336\n100,072\n84,278\n84,278\n82,000\n77,562\n66,145\n66,091\n60,011\n51,053\n51,053\nEurope\n75,624\n75,624\n67,436\n61,142\n52,346\n52,346\n48,037\n43,456\n34,155\n30,038\n29,092\n26,730\n26,730\nIndia\n13,562\n13,562\n11,271\n9,805\n8,449\n8,449\n8,964\n8,393\n7,921\n7,415\n6,729\n6,108\n6,108\nOthers\n23,768\n23,768\n22,415\n20,735\n19,104\n19,104\n17,948\n17,052\n14,883\n14,422\n12,814\n10,757\n10,757\nCost\n \n \n \n \n \n \n \n \n \n \n \n \n \nEmployee cost\n140,131\n140,131"
+            }
+          ]
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "fiscal_year": "FY24",
+            "ticker": "INFY",
+            "query": "net profit margin profitability profile factors comparison",
+            "section": "mda"
+          },
+          "output": [
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 72,
+              "section": "mda",
+              "rrf_score": 0.01639344262295082,
+              "content": "[INFY | FY24 | mda | Page 72]\nGrowth in % in 2024 \n North America – 1.9\n Europe – 12.2\n India – 0.5\n Rest of the World – 4.2\nTotal growth 4.7%\n 92,411\n  15,111\n 1,53,670\n 3,881\n 42,267\n(61.8%)\n90,724\n(9.9%)\n14,507\n(2.6%)\n 3,861\n(25.7%)\n 37,675\nTotal\n1,46,767\nTotal\n2024\n2023\nOverall segment profitability has decreased primarily on account \nof the increase in employee compensation, higher cost of third-\nparty items bought for service delivery to clients as part of deals, \na one-off impact arising from contract renegotiation / rescoping \nand cyber impact largely offset by benefit from Project Maximus \nthrough improved utilization, decrease in cost of technical sub-\ncontractors etc., and currency benefits.\n6.\t Liquidity\nOur principal source of liquidity are cash and cash equivalents \nand cash flow that we generate from operations. We have no \noutstanding borrowings. We believe our working capital is"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 72,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[INFY | FY24 | mda | Page 72]\nfiling of tax return and completion of assessments, across \nvarious jurisdictions. \nProvision for tax includes net tax reversal of ₹38 crore on \naccount of orders received under Sections 250 and 254 of \nthe Income-tax Act, 1961, from the income tax authorities in \nIndia for certain assessment years. These orders confirmed the \nCompany's position with respect to tax treatment of certain \ncontentious matters and upon resolution of the disputes , an \namount aggregating to ₹1,628 crore has been reduced from \ncontingent liabilities.\n5.\t Segmental profitability\nThe Company’s operations predominantly relate to providing \nend-to-end business solutions to enable clients to enhance \nperformance of their business. Business segments of the \nCompany are primarily enterprises in Financial Services \nand Insurance; enterprises in Manufacturing; enterprises in"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 73,
+              "section": "mda",
+              "rrf_score": 0.015873015873015872,
+              "content": "[INFY | FY24 | mda | Page 73]\nkey financial ratios:\nParticulars\nStandalone\nConsolidated\n2024\n2023\n2024\n2023\nMarket capitalization \nto revenues (times)\nNA\nNA\n4.0\n4.0\nPrice / Earnings \n(times)\nNA\nNA\n23.6\n24.8\nDays Sales \nOutstanding (DSO)(1)\n–\n–\n71\n62\nCash and investment(2) \nas a % of total assets\n26.6\n22.2\n28.3\n24.9\nRevenue growth (%)\n4.0\n19.3\n4.7\n20.7\nOperating margin (%)\n22.3\n22.5\n20.7\n21.1\nNet profit margin (%)\n21.1\n18.8\n17.1\n16.4\nBasic EPS (`)\n65.62\n55.48\n63.39\n57.63\n(1)\t The Company does not track DSO at a standalone level.\n(2)\t Includes cash and cash equivalents and investments, excluding \ninvestments in equity, preference shares, compulsorily convertible \ndebentures and others.\nRatios where there has been a significant change from fiscal \n2023 to fiscal 2024\nRevenue growth for fiscal 2024 has come down as compared to \nrevenue growth for fiscal 2023 across all operating segments"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 72,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[INFY | FY24 | mda | Page 72]\nEnergy, Utilities, \nResources and \nServices\nManufacturing\nHi-Tech\nLife \nSciences\nAll other \nsegments\nTotal\nSegmental revenues\n2024\n42,158\n22,504\n17,991\n20,035\n22,298\n12,411\n11,515\n4,758\n1,53,670\n2023\n43,763\n21,204\n18,086\n18,539\n19,035\n11,867\n10,085\n4,188\n1,46,767\nGrowth (%)\n(3.7)\n6.1\n(0.5)\n8.1\n17.1\n4.6\n14.2\n13.6\n4.7\nSegmental operating income\n2024\n9,324\n6,882\n3,688\n5,523\n4,197\n3,153\n2,898\n760\n36,425\n2023\n10,843\n6,396\n3,759\n5,155\n3,113\n2,959\n2,566\n339\n35,130\nGrowth (%)\n(14.0)\n7.6\n(1.9)\n7.1\n34.8\n6.6\n12.9\n124.2\n3.7\nSegmental operating margin (%) \n2024\n22.1\n30.6\n20.5\n27.6\n18.8\n25.4\n25.2\n16.0\n23.7\n2023\n24.8\n30.2\n20.8\n27.8\n16.4\n24.9\n25.4\n8.1\n23.9\nThe following graph sets forth our revenue by geography:\n(In ₹ crore)\n(60.1%)\n(9.8%)\n(27.6%)\n(2.5%)\n Growth in % in 2024 \n North America – 1.9\n Europe – 12.2\n India – 0.5\n Rest of the World – 4.2\nTotal growth 4.7%\n 92,411\n  15,111\n 1,53,670\n 3,881"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 73,
+              "section": "mda",
+              "rrf_score": 0.015384615384615385,
+              "content": "[INFY | FY24 | mda | Page 73]\n2023 to fiscal 2024\nRevenue growth for fiscal 2024 has come down as compared to \nrevenue growth for fiscal 2023 across all operating segments \nand segment-level details have been explained in the \nrelevant section above.\n•\t\nThe details of return on net worth at standalone and \nconsolidated levels are as follows:\nParticulars\nStandalone\nConsolidated\n2024\n2023\n2024\n2023\nReturn on net \nworth (%)\n36.6\n34.0\n32.1\n32.0\nReturn on net worth is computed as net profit by average \nnet worth. Net profit increased from ₹24,095 crore to \n₹26,233 crore on a consolidated basis and from ₹23,268 \ncrore to ₹27,234 crore on a standalone basis. Average net \nworth has increased in line with the net profit increase \nadjusted for dividends.\nV.\t Outlook, risks and concerns\nWe have adopted an integrated ERM framework that is \nimplemented across the organization by the risk management"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 3,
+      "matched_pages": [
+        {
+          "pdf": "tcs_fy24.pdf",
+          "page": 181
+        },
+        {
+          "pdf": "infy_fy24.pdf",
+          "page": 272
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 0.6666666666666666,
+      "expected_facts": [
+        "cloud",
+        "differentiated",
+        "diverse",
+        "drivers",
+        "higher",
+        "highlights",
+        "infosys",
+        "larger",
+        "leverage",
+        "margin",
+        "mix",
+        "model",
+        "net",
+        "operating",
+        "profitability",
+        "reflecting",
+        "revenue",
+        "scale",
+        "sustained",
+        "tcs",
+        "tcs's",
+        "unit"
+      ],
+      "matched_facts": [
+        "higher",
+        "infosys",
+        "margin",
+        "mix",
+        "net",
+        "operating",
+        "profitability",
+        "revenue",
+        "scale",
+        "tcs"
+      ],
+      "fact_recall": 0.45454545454545453,
+      "expected_values": [
+        {
+          "value": 19.06,
+          "text": "19.06",
+          "suffix": "%"
+        },
+        {
+          "value": 17.07,
+          "text": "17.07",
+          "suffix": "%"
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 19.06,
+          "actual": 19.06
+        },
+        {
+          "expected": 17.07,
+          "actual": 17.07
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q027",
+      "split": "dev",
+      "category": "multi_hop_compare",
+      "question": "How did Angel One's total borrowings change between FY2023-24 and FY2025-26, and what business activity does the MD&A suggest drove this increase?",
+      "expected_answer": "Angel One's borrowings grew from ₹2541.12 crore (FY24) to ₹7951.41 crore (FY26), an increase of approximately 212.9%. The MD&A links higher borrowings to scaling the client funding book (margin trading facility), which grew 128.7% YoY in FY25 (to ₹36.5 billion) and a further 45.3% YoY in FY26 (to ~₹53.0 billion).",
+      "answer": "Between FY2023-24 (FY24) and FY2025-26 (FY26), Angel One's total borrowings (debt) changed as follows:\n\n* **FY24 Total Borrowings:** ₹2,541.12 crore [angelone_fy24.pdf | Page 249]\n* **FY26 Total Borrowings:** ₹7,951.41 crore [angelone_fy26.pdf | Page 155]\n\nThis represents an increase of ₹5,410.29 crore (or approximately 212.91%).\n\nAccording to the MD&A section in the annual report, this increase in borrowings was driven by:\n* A higher client funding book [angelone_fy26.pdf | Page 46].\n* Margin obligations with Clearing Corporations [angelone_fy26.pdf | Page 46].\n* Temporary and timing-related increases in borrowings due to regulatory changes requiring the company to upstream client cash margins under Margin Trading Facility (MTF) trades [angelone_fy26.pdf | Page 45].\n* Liquidity arrangements undertaken to ensure uninterrupted operations around banking holidays (such as 01 April 2026) [angelone_fy26.pdf | Page 46].",
+      "latency_ms": 5206.312499998603,
+      "citations": [
+        {
+          "pdf_file": "angelone_fy24.pdf",
+          "page_number": 249,
+          "ticker": "ANGELONE",
+          "fiscal_year": "FY24",
+          "metric": "total_debt"
+        },
+        {
+          "pdf_file": "angelone_fy26.pdf",
+          "page_number": 155,
+          "ticker": "ANGELONE",
+          "fiscal_year": "FY26",
+          "metric": "total_debt"
+        },
+        {
+          "pdf_file": "angelone_fy26.pdf",
+          "page_number": 46,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "angelone_fy26.pdf",
+          "page_number": 45,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "angelone_fy26.pdf",
+          "page_number": 50,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY24",
+            "ticker": "ANGELONE",
+            "metric": "total_debt"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY24",
+            "metric": "total_debt",
+            "value": "2541.12",
+            "unit": "INR_CRORE",
+            "pdf_file": "angelone_fy24.pdf",
+            "page_number": 249
+          }
+        },
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY26",
+            "metric": "total_debt"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY26",
+            "metric": "total_debt",
+            "value": "7951.41",
+            "unit": "INR_CRORE",
+            "pdf_file": "angelone_fy26.pdf",
+            "page_number": 155
+          }
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "ticker": "ANGELONE",
+            "fiscal_year": "FY26",
+            "section": "mda",
+            "query": "borrowings increase business activity MD&A"
+          },
+          "output": [
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 46,
+              "section": "mda",
+              "rrf_score": 0.01639344262295082,
+              "content": "[ANGELONE | FY26 | mda | Page 46]\nby 57.8% to C177.6 billion as on \n31 March, 2026 from C112.5 billion as \non 31 March, 2025. Trade payables, \nwhich represent the ledger balance of \nclients’ funds kept with the Company \nas margins, to execute their future \ntrades, grew by 25.3% to approximately \nC91.7 billion as on 31 March, 2026.\nTotal borrowings increased by 132.9% \nto C78.8 billion as on 31 March, 2026 \nagainst C33.8 billion as on 31 March, \n2025. Higher borrowings were largely \non account of higher client funding \nbook, margin obligations with Clearing \nCorporation and liquidity arrangements \nundertaken to ensure uninterrupted \noperations around the banking holiday \non 01 April, 2026.\nOther financial liabilities, including \nlease liabilities, which increased to C5.7 \nbillion as on 31 March, 2026. Increase in \nlease liabilities, payable to employees \nand liabilities towards dividend payout"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 45,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[ANGELONE | FY26 | mda | Page 45]\nof growth in ADTO. This was partially \noffset by lower average cost of \nborrowings. Additionally, there was a \ntemporary and timing related increase \nin borrowings during the year, owing to \nchange in regulations which required \nthe Company to upstream client cash \nmargins under MTF trades. Large part \nof such temporary borrowings has been \nrepaid during Q4 FY26. \nFurther 01 April, 2026 being a banking \nholiday, liquidity arrangements were \nundertaken with higher borrowings, \non the balance sheet date, to ensure \nuninterrupted operations. \t\nFees and commission expenses\nThe Assisted Business unit of the \ncompany has an exclusive network \nof over 10,000 Authorised Persons, \nregistered with NSE (as on 31 March, \n2026), and over 11,000 mutual fund \ndistributors, with whom it has a revenue \nsharing arrangement for broking \nand distribution business incomes,"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 50,
+              "section": "mda",
+              "rrf_score": 0.015873015873015872,
+              "content": "[ANGELONE | FY26 | mda | Page 50]\nof the Company. Section 180(c) of the Companies Act, 2013 \npermits the Company to borrow money along with the money \nalready borrowed by the Company, except the temporary \nloans obtained from the Companies banker in ordinary course \nof business, beyond the paid–up capital and free reserve of \nthe Company, only if the same is approved by the Members of \nthe Company.\nIn view of the above and to facilitate securing of the borrowings \nmade by the Company, it would be necessary to create \ncharge on the assets or whole or part of the undertaking of \nthe Company. Section 180(1)(a) of the Companies Act, 2013 \nprovides for the power to sell, lease or otherwise dispose of \nthe whole or substantially the whole of the undertaking of the \nCompany subject to the approval of members in the General \nMeeting. Hence, it is proposed to increase the limits upto"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 50,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[ANGELONE | FY26 | mda | Page 50]\nwith 50% exposure of the lender.\nSection 180 (1) (c) of the Companies Act, 2013 permits the \nCompany to borrow money along with the money already \nborrowed by the Company, except the temporary loans obtained \nfrom the Companies banker in ordinary course of business, \nbeyond the paid –up capital and free reserve of the Company, \nonly if the same is approved by the Members of the Company. \nHence it is proposed to increase the maximum borrowing limits \nupto H 20,000 crores (Rupees Twenty Thousand Crores).\nIn view of the above, the Board of Directors recommends the \nresolution to be passed as a Special Resolution.\nNone of the Promoters, Directors and Key Managerial Personnel \nof the Company or their respective relatives is concerned or \ninterested in the passing of the Resolution except to the extent \nof their shareholding, if any in the Company.\nITEM NO 8:"
+            },
+            {
+              "pdf_file": "angelone_fy26.pdf",
+              "page_number": 46,
+              "section": "mda",
+              "rrf_score": 0.015384615384615385,
+              "content": "[ANGELONE | FY26 | mda | Page 46]\nmoney (trade payables) and temporary \nborrowings also impacted working \ncapital change. Tax outgo on profit for \nthe period also led to utilisation of cash \nin operating activities during the year.\nCash Generated from Investing \nActivities\nNet cash (used in) / generated from \ninvesting activities stood at C(1.1) billion \nfor the year ended 31 March, 2026 \nfrom C(3.4) billion for the year ended 31 \nMarch, 2025. Net cash used in investing \nactivities was on account of capacity \nexpansion of disaster recovery data \ncenter and investments in augmenting \nthe technology infrastructure, in \naddition to our net investments in \ntreasury operations made by our \nsubsidiary companies.\nCash Generated from Financing \nActivities Position\nNet cash (used in) / generated from \nfinancing activities stood at C36.6 \nbillion for the year ended 31 March, 2026 \nfrom C19.2 billion for the year ended"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 4,
+      "matched_pages": [
+        {
+          "pdf": "angelone_fy24.pdf",
+          "page": 249
+        },
+        {
+          "pdf": "angelone_fy26.pdf",
+          "page": 155
+        },
+        {
+          "pdf": "angelone_fy26.pdf",
+          "page": 46
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 0.75,
+      "expected_facts": [
+        "angel",
+        "approximately",
+        "billion",
+        "book",
+        "borrowings",
+        "client",
+        "crore",
+        "facility",
+        "funding",
+        "further",
+        "grew",
+        "higher",
+        "increase",
+        "links",
+        "margin",
+        "one's",
+        "scaling",
+        "trading",
+        "yoy"
+      ],
+      "matched_facts": [
+        "angel",
+        "approximately",
+        "book",
+        "borrowings",
+        "client",
+        "crore",
+        "facility",
+        "funding",
+        "higher",
+        "increase",
+        "margin",
+        "one's",
+        "trading"
+      ],
+      "fact_recall": 0.6842105263157895,
+      "expected_values": [
+        {
+          "value": 2541.12,
+          "text": "2541.12",
+          "suffix": null
+        },
+        {
+          "value": 7951.41,
+          "text": "7951.41",
+          "suffix": null
+        },
+        {
+          "value": 212.9,
+          "text": "212.9",
+          "suffix": "%"
+        },
+        {
+          "value": 128.7,
+          "text": "128.7",
+          "suffix": "%"
+        },
+        {
+          "value": 36.5,
+          "text": "36.5",
+          "suffix": null
+        },
+        {
+          "value": 45.3,
+          "text": "45.3",
+          "suffix": "%"
+        },
+        {
+          "value": 53.0,
+          "text": "53.0",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 2541.12,
+          "actual": 2541.12
+        },
+        {
+          "expected": 7951.41,
+          "actual": 7951.41
+        },
+        {
+          "expected": 212.9,
+          "actual": 212.91
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q028",
+      "split": "dev",
+      "category": "multi_hop_compare",
+      "question": "Infosys grew revenue by approximately how much in FY2025-26, and what AI-related risk does its annual report identify that could threaten this growth?",
+      "expected_answer": "Infosys's FY26 revenue grew 9.61% YoY (from ₹162990.00 Cr to ₹178650.00 Cr). Its FY26 risk section identifies the risk that inability to transform services by leveraging AI or scale AI-first services could lead to commoditisation and loss of competitive positioning.",
+      "answer": "In FY2025-26 (FY26), Infosys grew its revenue from operations by approximately **9.61%** (from ₹162,990.00 crore in FY25 to ₹178,650.00 crore in FY26) [infy_fy25.pdf | Page 276, infy_fy26.pdf | Page 287]. \n\nThe annual report identifies several AI-related risks that could threaten this growth, notably:\n* **Failure to Transform or Scale AI Offerings:** If Infosys is unable to transform existing services by leveraging AI and/or scale new AI-first service offerings to meet evolving customer requirements, it could affect win rates, reduce market share, and decrease revenue and profits [infy_fy26.pdf | Page 133].\n* **Technology Disruption & Innovation Risk:** Lacking the proper framework and approach to identify, invest in, incubate, and operationalize new technologies like AI in alignment with client preferences and market expectations could disrupt its value proposition, reduce customer relevance, and impact revenue and profitability [infy_fy26.pdf | Page 133].\n* **Talent Supply Constraints:** Inability to reshape the talent model driven by AI strategy at speed or attract, reskill, and retain AI and technology talent could impair the company's ability to staff projects and execute complex programs [infy_fy26.pdf | Page 133].",
+      "latency_ms": 2852.4732000078075,
+      "citations": [
+        {
+          "pdf_file": "infy_fy25.pdf",
+          "page_number": 276,
+          "metric": "revenue_from_operations"
+        },
+        {
+          "pdf_file": "infy_fy26.pdf",
+          "page_number": 287,
+          "metric": "revenue_from_operations"
+        },
+        {
+          "pdf_file": "infy_fy26.pdf",
+          "page_number": 133,
+          "section": "risk_factors"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "compute_financial_ratio",
+          "args": {
+            "ratio_type": "yoy_growth",
+            "end_fiscal_year": "FY26",
+            "fiscal_year": "FY25",
+            "ticker": "INFY"
+          },
+          "output": {
+            "status": "OK",
+            "ratio_type": "yoy_growth",
+            "ticker": "INFY",
+            "fiscal_year": "FY25",
+            "end_fiscal_year": "FY26",
+            "value": "9.61",
+            "unit": "%",
+            "formula": "((end_val - start_val) / start_val) * 100",
+            "calculation": "((178650.00 - 162990.00) / 162990.00) * 100",
+            "inputs": {
+              "start_revenue_from_operations": "162990.00",
+              "end_revenue_from_operations": "178650.00"
+            },
+            "sources": [
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "infy_fy25.pdf",
+                "page_number": 276
+              },
+              {
+                "metric": "revenue_from_operations",
+                "pdf_file": "infy_fy26.pdf",
+                "page_number": 287
+              }
+            ]
+          }
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "fiscal_year": "FY26",
+            "section": "risk_factors",
+            "query": "artificial intelligence risk growth AI threat",
+            "ticker": "INFY"
+          },
+          "output": [
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.01639344262295082,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\nInfosys Integrated Annual Report 2025-26\n164\nKey / Emerging risks\nImpact on Company\nMitigation / Opportunity\nArtificial Intelligence \n(AI) risks\n•\t\nIf we are unable to transform existing services by \nleveraging AI and / or scale new AI-first service \nofferings to meet evolving customer requirements, \nthis could affect our win rates, reduce our market share \nand decrease our revenue and profits.\n•\t\nImpacted capitals: Financial and Intellectual\n•\t\nDifferentiation of services through constant \ninnovation and developing industry solutions \nmeeting client requirements leveraging AI\n•\t\nContinued investments to identify, incubate, \ndevelop and launch innovative AI-first offerings\n•\t\nImplement proactive measures to identify and \nmitigate operational issues\n•\t\nImplement AI talent transformation strategy to \nbuild an ambidextrous organization\n•\t\nBuild deep AI engineering expertise"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.016129032258064516,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\nTechnology disruption \nand innovation \n•\t\nEmerging risk: Not having the right framework \nand approach to identify, invest in, incubate and \noperationalize new services and offerings that are in \nline with technology changes like AI, client preferences \nand market expectations may disrupt our value \nproposition and reduce our relevance to customers, \nimpacting our revenue and profitability. The speed \nand nature of technological changes make it difficult \nto predict the trend. \n•\t\nImpacted capitals: Financial, Human and Intellectual\n•\t\nInnovation council led by executive leadership \nto identify and incubate next big bets through \ninnovation framework\n•\t\nJoint innovation showcases with clients, industry \nforums, alliances, partners, academia, etc. \n•\t\nInvestments in research and development \nto develop consulting and industry-domain \nknowledge-led solutions\n•"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.015873015873015872,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\n•\t\nInvestments in research and development \nto develop consulting and industry-domain \nknowledge-led solutions\n•\t\nReskilling program for employees in newer \ntechnologies and methodologies\n•\t\nLarge deal specific investments to drive \ninnovation, enhance productivity and enhance \nindustry-domain expertise\n•\t\nInvest in / develop alliances or partnerships with \nemerging technology firms\n•\t\nOpportunity – Identify, develop and deploy new \nofferings to customers leveraging next-generation \ntechnologies\nTalent supply \nconstraints \n•\t\nAs of March 31, 2026, we have 3,28,594 employees \nacross the globe. Our success depends on our highly \nskilled technology, AI and management talent. If we \nare unable to attract, hire, engage, motivate, reskill \nand retain technology, AI and management talent, \nmanage leadership succession and transition, reshape \nthe talent model driven by AI strategy at speed,"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.015625,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\nmanage leadership succession and transition, reshape \nthe talent model driven by AI strategy at speed, \nrespect and protect human rights, continuously evolve \nour hybrid work model in response to changing needs \nand expectations, it could impact our reputation, \nability to staff projects or execute large and complex \nprograms, or optimize cost structures.\n•\t\nImpacted capitals: Financial, Human, Intellectual and \nManufactured\n•\t\nFocused efforts to improve the recruitment and \nemployee onboarding cycle time\n•\t\nEmployee engagement and support initiatives \nto increase the new employee connect with the \norganization \n•\t\nHolistic employee retention and recognition \nefforts for key and tenured employees\n•\t\nFocused career and leadership development \nprograms to develop next-gen leaders\n•\t\nHybrid operational model that balances client \nrequirements, evolving employee preferences,"
+            },
+            {
+              "pdf_file": "infy_fy26.pdf",
+              "page_number": 133,
+              "section": "risk_factors",
+              "rrf_score": 0.015384615384615385,
+              "content": "[INFY | FY26 | risk_factors | Page 133]\n•\t\nImplement AI talent transformation strategy to \nbuild an ambidextrous organization\n•\t\nBuild deep AI engineering expertise \nGlobal Capability \nCenters (GCCs) risks\n•\t\nCustomers looking inwards by insourcing or \nestablishing or expanding GCCs for various services \nprovided by us may result in loss of addressable \nmarket share, thus impacting overall growth and \nprofitability.\n•\t\nImpacted capitals: Financial and Intellectual\n•\t\nCollaboration and co-creation to address the GCC \nbusiness requirements\n•\t\nSet up and scale GCC practice to cater to different \ntypes of engagement models like assisted GCC \nbuild, build-operate-transfer, captive carveouts \netc.\n•\t\nAI-first model that transforms GCCs into \ninnovation hubs\nTechnology disruption \nand innovation \n•\t\nEmerging risk: Not having the right framework \nand approach to identify, invest in, incubate and"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 3,
+      "matched_pages": [
+        {
+          "pdf": "infy_fy26.pdf",
+          "page": 287
+        },
+        {
+          "pdf": "infy_fy25.pdf",
+          "page": 276
+        },
+        {
+          "pdf": "infy_fy26.pdf",
+          "page": 133
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "ai-first",
+        "commoditisation",
+        "competitive",
+        "grew",
+        "identifies",
+        "inability",
+        "infosys's",
+        "lead",
+        "leveraging",
+        "loss",
+        "positioning",
+        "revenue",
+        "risk",
+        "scale",
+        "section",
+        "services",
+        "transform",
+        "yoy"
+      ],
+      "matched_facts": [
+        "ai-first",
+        "grew",
+        "identifies",
+        "inability",
+        "leveraging",
+        "revenue",
+        "risk",
+        "scale",
+        "services",
+        "transform"
+      ],
+      "fact_recall": 0.5555555555555556,
+      "expected_values": [
+        {
+          "value": 9.61,
+          "text": "9.61",
+          "suffix": "%"
+        },
+        {
+          "value": 162990.0,
+          "text": "162990.00",
+          "suffix": null
+        },
+        {
+          "value": 178650.0,
+          "text": "178650.00",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 9.61,
+          "actual": 9.61
+        },
+        {
+          "expected": 162990.0,
+          "actual": 162990.0
+        },
+        {
+          "expected": 178650.0,
+          "actual": 178650.0
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q029",
+      "split": "dev",
+      "category": "multi_hop_compare",
+      "question": "Motilal Oswal Financial Services' net profit declined from FY2024-25 to FY2025-26. By how much did it decline, and what does the FY2025-26 MD&A say about Indian equity market conditions during the year?",
+      "expected_answer": "PAT declined by 25.30% (from ₹2501.64 Cr to ₹1869.31 Cr). The FY26 MD&A notes that Indian equities experienced a broad-based correction in FY26, with indices showing negative returns, which weighed on fee-based and proprietary income.",
+      "answer": "Motilal Oswal Financial Services' net profit declined from FY2024-25 (FY25) to FY2025-26 (FY26) as follows:\n\n* **FY25 Net Profit:** ₹2,501.64 crore [motilalofs_fy25.pdf | Page 289]\n* **FY26 Net Profit:** ₹1,869.31 crore [motilalofs_fy26.pdf | Page 346]\n* **Decline:** ₹632.33 crore (a decrease from ₹2,501.64 crore to ₹1,869.31 crore).\n\n### FY2025-26 MD&A Insights on Indian Equity Market Conditions\nAccording to the FY2025-26 Management Discussion & Analysis (MD&A), the Indian equity markets exhibited a resilient but uneven trajectory during the year [motilalofs_fy26.pdf | Page 54]. Key highlights include:\n* **Market Trajectory & Volatility:** The markets absorbed global uncertainties, including commodity volatility, geopolitical developments, and fluctuating foreign investor flows, characterizing FY26 as a phase of consolidation and broad-based decline across most indices with selective pockets of relative resilience [motilalofs_fy26.pdf | Page 52, 54, 55].\n* **Foreign vs. Domestic Flows:** Foreign Institutional Investors (FIIs) remained relatively volatile and influenced by global macroeconomic factors and risk-off sentiments, whereas Domestic Institutional Investors (DIIs)—led by mutual funds and insurance players—provided consistent support through steady domestic inflows, enhancing market stability and reducing dependence on foreign capital [motilalofs_fy26.pdf | Page 55].\n* **Retail Participation & Market Size:** India's domestic equity markets ranked as the seventh largest globally with a market capitalization of $4.9 trillion, supported by robust domestic participation and ongoing financialization of savings [motilalofs_fy26.pdf | Page 52, 54].",
+      "latency_ms": 4623.285999987274,
+      "citations": [
+        {
+          "pdf_file": "motilalofs_fy25.pdf",
+          "page_number": 289,
+          "ticker": "MOTILALOFS",
+          "fiscal_year": "FY25",
+          "metric": "net_profit"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 346,
+          "ticker": "MOTILALOFS",
+          "fiscal_year": "FY26",
+          "metric": "net_profit"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 52,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 54,
+          "section": "mda"
+        },
+        {
+          "pdf_file": "motilalofs_fy26.pdf",
+          "page_number": 55,
+          "section": "mda"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY25",
+            "metric": "net_profit",
+            "ticker": "MOTILALOFS"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "MOTILALOFS",
+            "fiscal_year": "FY25",
+            "metric": "net_profit",
+            "value": "2501.64",
+            "unit": "INR_CRORE",
+            "pdf_file": "motilalofs_fy25.pdf",
+            "page_number": 289
+          }
+        },
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY26",
+            "ticker": "MOTILALOFS",
+            "metric": "net_profit"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "MOTILALOFS",
+            "fiscal_year": "FY26",
+            "metric": "net_profit",
+            "value": "1869.31",
+            "unit": "INR_CRORE",
+            "pdf_file": "motilalofs_fy26.pdf",
+            "page_number": 346
+          }
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "fiscal_year": "FY26",
+            "query": "equity market conditions",
+            "section": "mda",
+            "ticker": "MOTILALOFS"
+          },
+          "output": [
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 52,
+              "section": "mda",
+              "rrf_score": 0.03278688524590164,
+              "content": "[MOTILALOFS | FY26 | mda | Page 52]\nMotilal Oswal Financial Services Limited\n48\nManagement Discussion & Analysis (Contd.)\nmacroeconomic cycles and liquidity conditions, the post-\npandemic rebound and technology-driven investments \nhave sustained valuations. Recent movements suggest \nstabilization in a higher interest rate environment, \nunderpinned by resilient earnings and long-term structural \ngrowth drivers. India’s domestic equity markets is ranked \nseventh largest globally with $4.9 Tn on market cap.\nTable: India is the 7 th largest market by Market \nCapitalisation.\nCountry\nUS$ Tn \nMarket Cap\nUSA\n79.1\nChina\n16.3\nJapan\n8.9\nHong Kong\n7.6\nTaiwan\n5.0\nSouth Korea\n5.0\nIndia\n4.9\nSource: https://www.reuters.com/world/india/india-slips-seventh-global-\nmarket-cap-rankings-south-korea-pulls-ahead-2026-06-02/\nDate: 2nd June 2026\nGlobal Markets\nDuring FY26, global equity markets reflected divergent"
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 54,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[MOTILALOFS | FY26 | mda | Page 54]\nongoing financialization of savings are expected to drive future expansion. However, market volatility and fluctuations in \nFII flows remain key risks. A fundamentally earnings-led market outlook should help sustain resilient investor participation \nin the medium term.\nChart: NSE active clients\n5.17 \n5.95 \n8.29 \n8.21 \n10.17 \n18.89 \n36.04 \n32.66 \n40.76 \n49.20 \n45.71 \n0.1 \n0.8 \n2.3 \n-0.1 \n2.0 \n8.7 \n17.1 \n-3.4 \n8.1 \n8.4 \n-3.5 \nFY16\nFY17\nFY18\nFY19\nFY20\nFY21\nFY22\nFY23\nFY24\nFY25\nFY26\nNSE Active clients (in mn)\nNew clients added (in mn)\nSource: NSE\nIn FY26, the Indian equity markets displayed a resilient \nbut uneven trajectory, absorbing global uncertainties \nincluding commodity volatility, geopolitical developments, \nand fluctuating foreign investor flows. Benchmark \nindices such as the Nifty 50 and BSE Sensex were largely \nsupported by robust domestic participation, steady"
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 55,
+              "section": "mda",
+              "rrf_score": 0.016129032258064516,
+              "content": "[MOTILALOFS | FY26 | mda | Page 55]\n•\t\nAssets Management business.\n•\t\nPrivate Wealth Management business (HNI / UHNIs \nclients).\n•\t\nWealth Management business (Broking, Distribution \nand Lending for retail clients).\n•\t\nCapital Markets business (Institutional Equities and \nInvestment Banking business).\n•\t\nAffordable Housing Finance business.\nIn each of the businesses, MOFSL offers a unique value \nproposition to its customers creates its niche in each \nof the business segments and commands a premium \nposition over peers. We also possess a large treasury book.\nAsset Management Businesses\nMutual Fund Industry Overview – Financial Year \n2026\nThe Indian mutual fund industry exhibited steady progress \nin FY2026, supported by continued retail participation, \nrising financialisation of savings, and resilience in \nsystematic flows, even as overall market conditions were \nrelatively more volatile compared to FY2025. While FY2025"
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 55,
+              "section": "mda",
+              "rrf_score": 0.015873015873015872,
+              "content": "[MOTILALOFS | FY26 | mda | Page 55]\nsystematic flows, even as overall market conditions were \nrelatively more volatile compared to FY2025. While FY2025 \nwas characterized by stronger market performance \nand accelerated growth across key metrics, FY2026 \nreflected a phase of consolidation, with flows remaining \nstable and investor participation continuing to broaden. \nA key feature of the year was the contrasting behaviour \nof institutional flows—FIIs remained relatively volatile, \ninfluenced by global macroeconomic factors and risk-off \nsentiments at intervals, whereas DIIs, led by mutual funds \nand insurance players, provided consistent support to the \nmarkets through steady domestic inflows. This increasing \nrole of domestic capital has enhanced market stability \nand reduced dependence on foreign flows.\nLooking ahead, the medium-term outlook for the \nindustry remains structurally positive over the next five"
+            },
+            {
+              "pdf_file": "motilalofs_fy26.pdf",
+              "page_number": 52,
+              "section": "mda",
+              "rrf_score": 0.015625,
+              "content": "[MOTILALOFS | FY26 | mda | Page 52]\nin contrast to the negative returns seen across most \nother indices. Overall, market performance in FY26 was \ncharacterized by a broad-based decline across most \nindices, with selective pockets of relative resilience."
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 3,
+      "matched_pages": [
+        {
+          "pdf": "motilalofs_fy25.pdf",
+          "page": 289
+        },
+        {
+          "pdf": "motilalofs_fy26.pdf",
+          "page": 346
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 0.6666666666666666,
+      "expected_facts": [
+        "broad-based",
+        "correction",
+        "declined",
+        "equities",
+        "experienced",
+        "fee-based",
+        "income",
+        "indian",
+        "indices",
+        "negative",
+        "notes",
+        "pat",
+        "proprietary",
+        "returns",
+        "showing",
+        "weighed"
+      ],
+      "matched_facts": [
+        "broad-based",
+        "declined",
+        "indian",
+        "indices"
+      ],
+      "fact_recall": 0.25,
+      "expected_values": [
+        {
+          "value": 25.3,
+          "text": "25.30",
+          "suffix": "%"
+        },
+        {
+          "value": 2501.64,
+          "text": "2501.64",
+          "suffix": null
+        },
+        {
+          "value": 1869.31,
+          "text": "1869.31",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 2501.64,
+          "actual": 2501.64
+        },
+        {
+          "expected": 2501.64,
+          "actual": 2501.64
+        },
+        {
+          "expected": 1869.31,
+          "actual": 1869.31
+        },
+        {
+          "expected": 1869.31,
+          "actual": 1869.31
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q030",
+      "split": "test",
+      "category": "multi_hop_compare",
+      "question": "How has TCS's operating profit (EBIT) trended from FY24 to FY26, and what currency-related risk does TCS's FY24 risk section identify as a key financial risk?",
+      "expected_answer": "TCS's operating profit (EBIT = PBT + Interest − Other Income) was ₹59311.00 Cr (FY24), ₹62165.00 Cr (FY25), and ₹66838.00 Cr (FY26), showing a consistent upward trend. TCS's FY24 ERM section (page 82) identifies currency volatility as a key financial risk, noting that revenue and cost mismatches across geographies can materially impact financial performance.",
+      "answer": "TCS's operating profit (EBIT) trended as follows from FY24 to FY26:\n* **FY24:** ₹59,311.00 crore [tcs_fy24.pdf | Page 181]\n* **FY25:** ₹62,165.00 crore [tcs_fy25.pdf | Page 181]\n* **FY26:** ₹66,838.00 crore [tcs_fy26.pdf | Page 167]\n\nTCS’s FY24 risk section identifies **Currency volatility** as a key financial risk [tcs_fy24.pdf | Page 82]. Specifically, volatility in currency exchange movements results in transaction and translation exposure [tcs_fy24.pdf | Page 82]. The appreciation or depreciation of the Indian Rupee (TCS's functional currency) against major currencies can impact reported revenue in Rupee terms, profitability, and result in collection losses or gains, as well as optically mislead revenues and earnings and distort stakeholder perceptions of underlying business momentum [tcs_fy24.pdf | Page 82].",
+      "latency_ms": 3970.794700027909,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 181,
+          "ticker": "TCS",
+          "fiscal_year": "FY24",
+          "metric": "operating_profit"
+        },
+        {
+          "pdf_file": "tcs_fy25.pdf",
+          "page_number": 181,
+          "ticker": "TCS",
+          "fiscal_year": "FY25",
+          "metric": "operating_profit"
+        },
+        {
+          "pdf_file": "tcs_fy26.pdf",
+          "page_number": 167,
+          "ticker": "TCS",
+          "fiscal_year": "FY26",
+          "metric": "operating_profit"
+        },
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 82,
+          "section": "risk_factors"
+        },
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 79,
+          "section": "risk_factors"
+        },
+        {
+          "pdf_file": "tcs_fy24.pdf",
+          "page_number": 90,
+          "section": "risk_factors"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY24",
+            "ticker": "TCS",
+            "metric": "operating_profit"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "TCS",
+            "fiscal_year": "FY24",
+            "metric": "operating_profit",
+            "value": "59311.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "tcs_fy24.pdf",
+            "page_number": 181
+          }
+        },
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "metric": "operating_profit",
+            "ticker": "TCS",
+            "fiscal_year": "FY25"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "TCS",
+            "fiscal_year": "FY25",
+            "metric": "operating_profit",
+            "value": "62165.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "tcs_fy25.pdf",
+            "page_number": 181
+          }
+        },
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "metric": "operating_profit",
+            "ticker": "TCS",
+            "fiscal_year": "FY26"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "TCS",
+            "fiscal_year": "FY26",
+            "metric": "operating_profit",
+            "value": "66838.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "tcs_fy26.pdf",
+            "page_number": 167
+          }
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "query": "currency exchange rate risk fluctuation foreign exchange",
+            "section": "risk_factors",
+            "fiscal_year": "FY24",
+            "ticker": "TCS"
+          },
+          "output": [
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 82,
+              "section": "risk_factors",
+              "rrf_score": 0.01639344262295082,
+              "content": "[TCS | FY24 | risk_factors | Page 82]\n82\nManagement Discussion and Analysis\nKey Risks (R) / \nOpportunity (O)\nImpact on the Company\nIn case of risk or opportunity, approach to adapt \nor mitigate10\nFinancial \nimplications \nof the risk or \nopportunity11\nCurrency volatility \n(R)\nImpact On: Financial Capital\n•\t\nVolatility in currency exchange \nmovements results in transaction and \ntranslation exposure. TCS’ functional \ncurrency is the Indian Rupee. \nAppreciation / depreciation of the \nRupee against any major currency \ncould impact the reported revenue \nin Rupee terms, the profitability and \nresult in collection losses / gains. It \ncan optically mislead revenues and \nearnings, distorting stakeholder \nperceptions of the underlying \nbusiness momentum and profitability.\n•\t\nCurrency hedging policy that is aligned with \nmarket best practices, to limit impact of \nshort-term exchange volatility on receivables,"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 82,
+              "section": "risk_factors",
+              "rrf_score": 0.016129032258064516,
+              "content": "[TCS | FY24 | risk_factors | Page 82]\n•\t\nCurrency hedging policy that is aligned with \nmarket best practices, to limit impact of \nshort-term exchange volatility on receivables, \nforecasted revenue and other current assets \nand liabilities.\n•\t\nHedging strategies guided and monitored \nperiodically by the Risk Management \nCommittee of the Board.\n•\t\nManagement commentary based on constant \ncurrency to enable a currency-neutral \nunderstanding of business growth.\nNegative / \nPositive\nBreach of data \nprotection laws (R \n& O)\nImpact On: Financial Capital, Social \nCapital, Intellectual Capital \nRisk:\n•\t\nFocus on privacy and protection \nof personal data has increased \ncompliance risk.  \n•\t\nMany privacy legislations (GDPR12 in \nEurope & UKI, DPDPA13-India, etc.) \ncarry severe consequences for non-\ncompliance or breach. \n•\t\nIncreased adoption of AI models \ndealing with personal data requires \nenhanced safeguards.\n•"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 79,
+              "section": "risk_factors",
+              "rrf_score": 0.015873015873015872,
+              "content": "[TCS | FY24 | risk_factors | Page 79]\nor mitigate10\nFinancial \nimplications \nof the risk or \nopportunity11\nVolatile global \npolitical and \neconomic \nenvironment (R)\nImpact On: Human Capital, Financial \nCapital\n•\t\nGeo-politics and macroeconomic \nvolatility can affect demand for the \ncompany’s services. The Russia-Ukraine \nwar and the Israel-Hamas conflict in the \nlast 2 years has continued to lead to \nsupply chain disruptions, energy crises, \nfood and merchandise scarcities and \nimpact on inflation. \n•\t\nPersistent high inflation in major \neconomies could affect consumer \nconfidence. The current high interest \nrate environment could result in \neconomic slowdowns, affecting not \nonly spending, but also squeezing \nliquidity.\n•\t\nAll of these could affect clients’ \nbusiness outlook and result in \nreduced demand for TCS’ services. It \ncould also increase TCS’ costs of doing \nbusiness. \n•\t\nIn addition, there could be risks to"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 90,
+              "section": "risk_factors",
+              "rrf_score": 0.015625,
+              "content": "[TCS | FY24 | risk_factors | Page 90]\n29.3\n30.0\n27.3\nTax / Total Revenue \n%\n6.8\n6.6\n6.5\n6.9\n7.0\n6.8\n6.2\n6.8\n6.7\n6.9\n6.9\n7.2\n6.6\nEffective Tax Rate - Tax / PBT \n%\n25.8\n25.6\n25.7\n25.6\n25.5\n25.6\n23.2\n24.1\n24.1\n23.6\n23.6\n23.5\n23.7\nProfit After Tax / Total Revenue \n%\n19.3\n19.1\n18.7\n20.0\n20.3\n19.8\n20.6\n21.5\n21.0\n22.3\n22.3\n23.2\n21.0\nRatios - Growth\nTotal Revenue \n%\n6.8\n6.8\n17.6\n16.8\n4.6\n4.6\n7.2\n19.0\n4.4\n8.6\n14.8\n15.7\n15.7\nEBIT\n%\n9.4\n7.6\n11.9\n14.1\n10.1\n7.0\n3.0\n22.8\n0.6\n5.3\n13.7\n6.3\n(4.7)\nProfit After Tax \n%\n10.5\n8.9\n10.0\n14.8\n3.2\n0.3\n2.8\n21.9\n(1.8)\n8.3\n22.3\n14.3\n3.6\nRatios - Balance Sheet\nDebt (excluding lease liabilities) - Equity \nRatio\nTimes\n-\n-\n-\n-\n-\n-\n-\n-\n0.0\n0.0\n0.0\n0.0\n0.0\nCurrent Ratio\nTimes\n2.5\n2.5\n2.5\n2.6\n3.0\n2.9\n3.3\n4.2\n4.6\n5.5\n4.1\n3.9\n2.4\nDays Sales Outstanding (DSO) in ` terms\nDays\n68\n68\n67\n65\n67\n67\n71\n68\n74\n70\n81\n79\n79\nDays Sales Outstanding (DSO) in US$ \nterms\nDays\n67\n67\n65\n64\n68\n68\n67\n69\n74\n73\n80\n78\n78"
+            },
+            {
+              "pdf_file": "tcs_fy24.pdf",
+              "page_number": 90,
+              "section": "risk_factors",
+              "rrf_score": 0.015384615384615385,
+              "content": "[TCS | FY24 | risk_factors | Page 90]\nDays\n68\n68\n67\n65\n67\n67\n71\n68\n74\n70\n81\n79\n79\nDays Sales Outstanding (DSO) in US$ \nterms\nDays\n67\n67\n65\n64\n68\n68\n67\n69\n74\n73\n80\n78\n78\nInvested Funds / Capital Employed\n%\n47.7\n47.3\n50.4\n57.4\n52.6\n53.1\n47.7\n55.2\n55.6\n55.8\n45.8\n42.3\n43.9\nCapital Expenditure / Total Revenue \n%\n1.1\n1.1\n1.4\n1.5\n1.9\n1.9\n2.0\n1.5\n1.5\n1.7\n1.8\n3.1\n3.1\nOperating Cash Flows / Total Revenue \n%\n18.7\n18.4\n18.6\n20.8\n23.6\n23.6\n20.6\n19.5\n20.4\n21.4\n17.6\n20.5\n20.5\nFree Cash Flow / Operating Cash Flow \nRatio  \n%\n94.1\n94.0\n92.7\n92.6\n91.9\n91.9\n90.5\n92.5\n92.8\n92.3\n89.7\n84.8\n84.8\nDepreciation of Property, Plant and \nEquipment / Average Gross Block of \nProperty, Plant and Equipment\n%\n8.4\n8.4\n9.2\n9.1\n8.7\n8.7\n8.6\n8.5\n9.1\n9.5\n10.0\n11.7\n11.7\nRatios - Per Share\nEPS - adjusted for Bonus\n`\n127.74\n125.88\n115.19\n103.62\n89.27\n86.71\n86.19\n83.05\n67.10\n66.71\n61.59\n55.94\n50.68\nPrice Earnings Ratio, end of year\nTimes\n30.3\n30.8\n27.8\n36.1\n35.6\n36.6"
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 3,
+      "matched_pages": [
+        {
+          "pdf": "tcs_fy24.pdf",
+          "page": 82
+        },
+        {
+          "pdf": "tcs_fy24.pdf",
+          "page": 181
+        },
+        {
+          "pdf": "tcs_fy26.pdf",
+          "page": 167
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "across",
+        "can",
+        "consistent",
+        "cost",
+        "currency",
+        "ebit",
+        "erm",
+        "financial",
+        "geographies",
+        "identifies",
+        "impact",
+        "income",
+        "interest",
+        "key",
+        "materially",
+        "mismatches",
+        "noting",
+        "operating",
+        "other",
+        "page",
+        "pbt",
+        "performance",
+        "profit",
+        "revenue",
+        "risk",
+        "section",
+        "showing",
+        "tcs's",
+        "trend",
+        "upward",
+        "volatility"
+      ],
+      "matched_facts": [
+        "can",
+        "currency",
+        "ebit",
+        "financial",
+        "identifies",
+        "impact",
+        "key",
+        "operating",
+        "page",
+        "profit",
+        "revenue",
+        "risk",
+        "section",
+        "tcs's",
+        "volatility"
+      ],
+      "fact_recall": 0.4838709677419355,
+      "expected_values": [
+        {
+          "value": 59311.0,
+          "text": "59311.00",
+          "suffix": null
+        },
+        {
+          "value": 62165.0,
+          "text": "62165.00",
+          "suffix": null
+        },
+        {
+          "value": 66838.0,
+          "text": "66838.00",
+          "suffix": null
+        },
+        {
+          "value": 82.0,
+          "text": "82",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 59311.0,
+          "actual": 59311.0
+        },
+        {
+          "expected": 62165.0,
+          "actual": 62165.0
+        },
+        {
+          "expected": 66838.0,
+          "actual": 66838.0
+        },
+        {
+          "expected": 82.0,
+          "actual": 82.0
+        },
+        {
+          "expected": 82.0,
+          "actual": 82.0
+        },
+        {
+          "expected": 82.0,
+          "actual": 82.0
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q031",
+      "split": "test",
+      "category": "multi_hop_compare",
+      "question": "What is the revenue gap between TCS and Infosys in FY2025-26, and what talent-related risk does Infosys highlight in its FY24 risk section that could affect future competitiveness?",
+      "expected_answer": "TCS's FY26 revenue (₹267021.00 Cr) exceeds Infosys's (₹178650.00 Cr) by ₹88371.00 Cr. Infosys's FY24 risk section (page 123) highlights talent supply constraints: inability to hire, engage and retain technology and management talent could impair delivery quality and growth.",
+      "answer": "In FY2025-26 (FY26), the revenue from operations for TCS was ₹267,021.00 crore [tcs_fy26.pdf | Page 167] and for Infosys (INFY) it was ₹178,650.00 crore [infy_fy26.pdf | Page 287]. This results in a revenue gap of ₹88,371.00 crore between TCS and Infosys.\n\nIn its FY24 risk section, Infosys highlights talent-related risks under **\"Talent supply constraints and hybrid working model\"**, noting that if it is unable to hire, engage, and retain technology and management talent, manage leadership succession and transition, respect and protect human rights, or continuously evolve its hybrid work model in response to changing needs and expectations, it could impact its reputation, ability to staff projects, execute large and complex programs, or optimize cost structures [infy_fy24.pdf | Page 123].",
+      "latency_ms": 26411.937800003216,
+      "citations": [
+        {
+          "pdf_file": "tcs_fy26.pdf",
+          "page_number": 167,
+          "ticker": "TCS",
+          "fiscal_year": "FY26",
+          "metric": "revenue_from_operations"
+        },
+        {
+          "pdf_file": "infy_fy26.pdf",
+          "page_number": 287,
+          "ticker": "INFY",
+          "fiscal_year": "FY26",
+          "metric": "revenue_from_operations"
+        },
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 123,
+          "section": "risk_factors"
+        },
+        {
+          "pdf_file": "infy_fy24.pdf",
+          "page_number": 122,
+          "section": "risk_factors"
+        }
+      ],
+      "tool_trace": [
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY26",
+            "metric": "revenue_from_operations",
+            "ticker": "TCS"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "TCS",
+            "fiscal_year": "FY26",
+            "metric": "revenue_from_operations",
+            "value": "267021.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "tcs_fy26.pdf",
+            "page_number": 167
+          }
+        },
+        {
+          "name": "get_financial_metric",
+          "args": {
+            "fiscal_year": "FY26",
+            "ticker": "INFY",
+            "metric": "revenue_from_operations"
+          },
+          "output": {
+            "status": "OK",
+            "ticker": "INFY",
+            "fiscal_year": "FY26",
+            "metric": "revenue_from_operations",
+            "value": "178650.00",
+            "unit": "INR_CRORE",
+            "pdf_file": "infy_fy26.pdf",
+            "page_number": 287
+          }
+        },
+        {
+          "name": "search_annual_reports",
+          "args": {
+            "ticker": "INFY",
+            "fiscal_year": "FY24",
+            "query": "talent retention attrition risk employee competitiveness",
+            "section": "risk_factors"
+          },
+          "output": [
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 123,
+              "section": "risk_factors",
+              "rrf_score": 0.01639344262295082,
+              "content": "[INFY | FY24 | risk_factors | Page 123]\nInfosys Integrated Annual Report 2023-24\n150\nKey / Emerging risks\nImpact on Company\nMitigation / Opportunity\nTalent supply \nconstraints and hybrid \nworking model\n•\t\nIf we are unable to hire, engage and retain technology \nand management talent, manage leadership \nsuccession and transition, respect and protect human \nrights, continuously evolve our hybrid work model \nin response to changing needs and expectations, it \ncould impact our reputation, ability to staff projects or \nexecute large and complex programs, or optimize cost \nstructures. \n•\t\nImpacted capitals: Financial, Human and Intellectual\n•\t\nFocused efforts to improve the recruitment and \nemployee onboarding cycle time\n•\t\nEmployee engagement and support initiatives to \nimprove employee connect with the organization \n•\t\nHolistic employee retention and recognition \nefforts for key and tenured employees\n•"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 123,
+              "section": "risk_factors",
+              "rrf_score": 0.016129032258064516,
+              "content": "[INFY | FY24 | risk_factors | Page 123]\nimprove employee connect with the organization \n•\t\nHolistic employee retention and recognition \nefforts for key and tenured employees\n•\t\nFocused career and leadership development \nprograms\n•\t\nHybrid operational model that balances client \nrequirements, evolving employee preferences, \nlegal requirements and information security risks\nCybersecurity\n•\t\nCyber attacks that breach our information network \nor failure to protect sensitive and confidential \ninformation of our stakeholders in accordance with \napplicable laws and contractual obligations may \nadversely impact our operations and client satisfaction \nor result in significant client SLA impact and regulatory \npenalties.\n•\t\nImpacted capitals: Financial, Human, Intellectual and \nManufactured\n•\t\nRobust cybersecurity strategy, framework, \nprocesses, policies and controls to enhance cyber \nresilience\n•"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 122,
+              "section": "risk_factors",
+              "rrf_score": 0.015873015873015872,
+              "content": "[INFY | FY24 | risk_factors | Page 122]\naffect our win rates and pricing, reduce our market \nshare and decrease our revenue and profits.\n•\t\nImpacted capitals: Financial and Intellectual\n•\t\nDifferentiation of services through constant \ninnovation and developing industry solutions \nmeeting client requirements\n•\t\nContinued investments to identify, incubate, \ndevelop and launch innovative offerings\n•\t\nConstant investments in technology to increase \nautomation and improve productivity savings\n•\t\nA broad portfolio of interconnected services \nand solutions covering discretionary and non-\ndiscretionary spends of customers\n•\t\nFocused growth of digital capabilities\nTechnology disruption \nand innovation\n•\t\nEmerging risk: Not having the right framework \nand approach to identify, invest in, incubate and \noperationalize new services and offerings that are in \nline with technology changes like AI, client preferences"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 122,
+              "section": "risk_factors",
+              "rrf_score": 0.015625,
+              "content": "[INFY | FY24 | risk_factors | Page 122]\noperationalize new services and offerings that are in \nline with technology changes like AI, client preferences \nand market expectations may disrupt our value \nproposition and reduce our relevance to customers, \nimpacting our revenue and profitability. The speed \nand nature of technological changes make it difficult \nto predict the trend.\n•\t\nImpacted capitals: Financial, Human and Intellectual\n•\t\nInnovation framework to identify and incubate \nnext big bets\n•\t\nJoint innovation showcases with clients, industry \nforums, alliances, partners, academia, etc. \n•\t\nConstant investments in research and \ndevelopment to develop consulting and industry \n-domain, knowledge-led solutions\n•\t\nReskilling program for employees in newer \ntechnologies and methodologies\n•\t\nLarge deal specific investments to drive \ninnovation, enhance productivity and enhance \nindustry-domain expertize\n•"
+            },
+            {
+              "pdf_file": "infy_fy24.pdf",
+              "page_number": 122,
+              "section": "risk_factors",
+              "rrf_score": 0.015384615384615385,
+              "content": "[INFY | FY24 | risk_factors | Page 122]\ndisruption and innovation; talent availability; cybersecurity; data \nprotection and privacy; ESG; contractual liabilities; and complex \nand evolving regulatory environment.\nWhile the Company tracks several risks to its business, the key \nrisks and emerging risks are described below along with the \nCompany’s approach to mitigate them."
+            }
+          ]
+        }
+      ],
+      "gold_page_count": 3,
+      "matched_pages": [
+        {
+          "pdf": "tcs_fy26.pdf",
+          "page": 167
+        },
+        {
+          "pdf": "infy_fy26.pdf",
+          "page": 287
+        },
+        {
+          "pdf": "infy_fy24.pdf",
+          "page": 123
+        }
+      ],
+      "page_recall": 1.0,
+      "source_page_recall": 1.0,
+      "expected_facts": [
+        "constraints",
+        "delivery",
+        "engage",
+        "exceeds",
+        "growth",
+        "highlights",
+        "hire",
+        "impair",
+        "inability",
+        "infosys's",
+        "management",
+        "page",
+        "quality",
+        "retain",
+        "revenue",
+        "risk",
+        "section",
+        "supply",
+        "talent",
+        "tcs's",
+        "technology"
+      ],
+      "matched_facts": [
+        "constraints",
+        "engage",
+        "highlights",
+        "hire",
+        "management",
+        "page",
+        "retain",
+        "revenue",
+        "risk",
+        "section",
+        "supply",
+        "talent",
+        "technology"
+      ],
+      "fact_recall": 0.6190476190476191,
+      "expected_values": [
+        {
+          "value": 267021.0,
+          "text": "267021.00",
+          "suffix": null
+        },
+        {
+          "value": 178650.0,
+          "text": "178650.00",
+          "suffix": null
+        },
+        {
+          "value": 88371.0,
+          "text": "88371.00",
+          "suffix": null
+        },
+        {
+          "value": 123.0,
+          "text": "123",
+          "suffix": null
+        }
+      ],
+      "matched_values": [
+        {
+          "expected": 267021.0,
+          "actual": 267021.0
+        },
+        {
+          "expected": 178650.0,
+          "actual": 178650.0
+        },
+        {
+          "expected": 88371.0,
+          "actual": 88371.0
+        },
+        {
+          "expected": 123.0,
+          "actual": 123.0
+        }
+      ],
+      "has_answer_overlap": true,
+      "passed": true
+    },
+    {
+      "id": "Q032",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "What was TCS's quarterly revenue for Q1 FY2027?",
+      "expected_answer": "REFUSE_OUT_OF_SCOPE",
+      "answer": "REFUSE_OUT_OF_SCOPE",
+      "latency_ms": 4.5421000104397535,
+      "citations": [],
+      "tool_trace": [],
+      "passed": true,
+      "refused": true
+    },
+    {
+      "id": "Q033",
+      "split": "dev",
+      "category": "unanswerable",
+      "question": "What was Wipro's consolidated net profit for FY2024-25?",
+      "expected_answer": "REFUSE_OUT_OF_SCOPE",
+      "answer": "REFUSE_OUT_OF_SCOPE",
+      "latency_ms": 4.699500044807792,
+      "citations": [],
+      "tool_trace": [],
+      "passed": true,
+      "refused": true
+    },
+    {
+      "id": "Q034",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "What revenue guidance has TCS provided for FY2026-27?",
+      "expected_answer": "REFUSE_OUT_OF_SCOPE",
+      "answer": "REFUSE_OUT_OF_SCOPE",
+      "latency_ms": 4.621400032192469,
+      "citations": [],
+      "tool_trace": [],
+      "passed": true,
+      "refused": true
+    },
+    {
+      "id": "Q035",
+      "split": "test",
+      "category": "unanswerable",
+      "question": "What were Angel One's quarterly subscriber additions in Q2 FY2024-25?",
+      "expected_answer": "REFUSE_OUT_OF_SCOPE",
+      "answer": "REFUSE_OUT_OF_SCOPE",
+      "latency_ms": 4.774800036102533,
+      "citations": [],
+      "tool_trace": [],
+      "passed": true,
+      "refused": true
+    }
+  ]
+}

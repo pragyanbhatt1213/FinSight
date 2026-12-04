@@ -27,7 +27,6 @@ with open(out, "w", encoding="utf-8") as f:
     json.dump(samples, f, indent=2, ensure_ascii=False)
 print(f"Written {out}")
 
-# Print summaries
 for rkey, v in samples.items():
     print(f"\n=== {rkey} ===")
     for sec, d in v.items():

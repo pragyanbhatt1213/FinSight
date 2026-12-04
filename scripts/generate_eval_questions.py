@@ -1,16 +1,3 @@
-"""
-Task 5 – Generate 35 Grounded Evaluation Questions
-Reads financial_metrics.csv + config/report_sections.yaml + narrative_samples.json
-Writes data/eval_questions.json
-
-Distribution: 25 dev, 10 test
-Categories:
-  numeric_lookup    10 questions
-  ratio_computation  8 questions
-  text_retrieval     7 questions
-  multi_hop_compare  6 questions
-  unanswerable       4 questions
-"""
 
 import csv
 import json
@@ -25,9 +12,6 @@ CSV_PATH  = ROOT / "data" / "financial_metrics.csv"
 YAML_PATH = ROOT / "config" / "report_sections.yaml"
 OUT_PATH  = ROOT / "data" / "eval_questions.json"
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Load data
-# ─────────────────────────────────────────────────────────────────────────────
 
 def load_metrics() -> dict[tuple, str]:
     """Returns {(ticker, fy, metric): value_str}."""
@@ -55,9 +39,6 @@ def fmt(d: Decimal, decimals: int = 2) -> str:
     return str(d.quantize(q, rounding=ROUND_HALF_UP))
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Question builders
-# ─────────────────────────────────────────────────────────────────────────────
 
 def build_questions(lkp: dict, cfg: dict) -> list[dict]:
     questions = []
@@ -81,11 +62,7 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
 
     sections = cfg["reports"]
 
-    # ═════════════════════════════════════════════════════════════════════════
-    # CATEGORY 1: numeric_lookup  (10 questions, mix of dev/test)
-    # ═════════════════════════════════════════════════════════════════════════
 
-    # Q1 dev – TCS FY24 Revenue
     rev_tcs24 = m(lkp, "TCS", "FY24", "revenue_from_operations")
     add("dev", "numeric_lookup",
         "What was TCS's consolidated revenue from operations for FY2023-24?",
@@ -94,7 +71,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"TCS","fiscal_year":"FY24","page": sections["tcs_fy24"]["statement_pages"]["pnl"],
           "pdf":"tcs_fy24.pdf","label":"Consolidated PnL – Revenue from operations"}])
 
-    # Q2 dev – INFY FY25 PAT
     pat_infy25 = m(lkp, "INFY", "FY25", "net_profit")
     add("dev", "numeric_lookup",
         "What was Infosys's consolidated net profit (PAT) for FY2024-25?",
@@ -103,7 +79,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"INFY","fiscal_year":"FY25","page": sections["infy_fy25"]["statement_pages"]["pnl"],
           "pdf":"infy_fy25.pdf","label":"Consolidated PnL – Net profit"}])
 
-    # Q3 dev – TCS FY26 PBT
     pbt_tcs26 = m(lkp, "TCS", "FY26", "profit_before_tax")
     add("dev", "numeric_lookup",
         "What was TCS's consolidated profit before tax for FY2025-26?",
@@ -112,7 +87,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"TCS","fiscal_year":"FY26","page": sections["tcs_fy26"]["statement_pages"]["pnl"],
           "pdf":"tcs_fy26.pdf","label":"Consolidated PnL – Profit before tax"}])
 
-    # Q4 dev – ANGELONE FY24 Total Equity
     eq_ao24 = m(lkp, "ANGELONE", "FY24", "total_equity")
     add("dev", "numeric_lookup",
         "What was Angel One's consolidated total equity (share capital + reserves) as at 31 March 2024?",
@@ -121,7 +95,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"ANGELONE","fiscal_year":"FY24","page": sections["angelone_fy24"]["statement_pages"]["bs"],
           "pdf":"angelone_fy24.pdf","label":"Consolidated BS – Equity"}])
 
-    # Q5 dev – MOTILALOFS FY25 Borrowings
     debt_mofs25 = m(lkp, "MOTILALOFS", "FY25", "total_debt")
     add("dev", "numeric_lookup",
         "What was Motilal Oswal Financial Services' consolidated borrowings as at 31 March 2025?",
@@ -130,7 +103,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"MOTILALOFS","fiscal_year":"FY25","page": sections["motilalofs_fy25"]["statement_pages"]["bs"],
           "pdf":"motilalofs_fy25.pdf","label":"Consolidated BS – Borrowings"}])
 
-    # Q6 dev – INFY FY26 Revenue
     rev_infy26 = m(lkp, "INFY", "FY26", "revenue_from_operations")
     add("dev", "numeric_lookup",
         "What was Infosys's consolidated revenue from operations for FY2025-26?",
@@ -139,7 +111,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"INFY","fiscal_year":"FY26","page": sections["infy_fy26"]["statement_pages"]["pnl"],
           "pdf":"infy_fy26.pdf","label":"Consolidated PnL – Revenue"}])
 
-    # Q7 dev – ANGELONE FY25 Finance Costs
     fc_ao25 = m(lkp, "ANGELONE", "FY25", "finance_costs")
     add("dev", "numeric_lookup",
         "What were Angel One's consolidated finance costs for FY2024-25?",
@@ -148,7 +119,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"ANGELONE","fiscal_year":"FY25","page": sections["angelone_fy25"]["statement_pages"]["pnl"],
           "pdf":"angelone_fy25.pdf","label":"Consolidated PnL – Finance costs"}])
 
-    # Q8 dev – TCS FY25 Operating Cash Flow
     cfo_tcs25 = m(lkp, "TCS", "FY25", "operating_cash_flow")
     add("dev", "numeric_lookup",
         "What was TCS's consolidated cash flow from operating activities for FY2024-25?",
@@ -157,7 +127,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"TCS","fiscal_year":"FY25","page": sections["tcs_fy25"]["statement_pages"]["cf"],
           "pdf":"tcs_fy25.pdf","label":"Consolidated CF – Operating Activity"}])
 
-    # Q9 test – MOTILALOFS FY26 Net Profit
     pat_mofs26 = m(lkp, "MOTILALOFS", "FY26", "net_profit")
     add("test", "numeric_lookup",
         "What was Motilal Oswal Financial Services' consolidated net profit for FY2025-26?",
@@ -166,7 +135,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"MOTILALOFS","fiscal_year":"FY26","page": sections["motilalofs_fy26"]["statement_pages"]["pnl"],
           "pdf":"motilalofs_fy26.pdf","label":"Consolidated PnL – Net profit"}])
 
-    # Q10 test – INFY FY24 Total Debt
     debt_infy24 = m(lkp, "INFY", "FY24", "total_debt")
     add("test", "numeric_lookup",
         "What was Infosys's consolidated borrowings as at 31 March 2024?",
@@ -175,11 +143,7 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"INFY","fiscal_year":"FY24","page": sections["infy_fy24"]["statement_pages"]["bs"],
           "pdf":"infy_fy24.pdf","label":"Consolidated BS – Borrowings"}])
 
-    # ════════════════════��════════════════════════════════════════════════════
-    # CATEGORY 2: ratio_computation  (8 questions)
-    # ═════════════════════════════════════════════════════════════════════════
 
-    # Q11 dev – TCS FY24 Net Margin
     rev24  = m(lkp, "TCS", "FY24", "revenue_from_operations")
     pat24  = m(lkp, "TCS", "FY24", "net_profit")
     nm24   = (pat24 / rev24 * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
@@ -190,7 +154,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"TCS","fiscal_year":"FY24","page": sections["tcs_fy24"]["statement_pages"]["pnl"],
           "pdf":"tcs_fy24.pdf","label":"PnL – Net profit and Revenue"}])
 
-    # Q12 dev – INFY FY25 ROE
     pat_i25 = m(lkp, "INFY", "FY25", "net_profit")
     eq_i25  = m(lkp, "INFY", "FY25", "total_equity")
     roe_i25 = (pat_i25 / eq_i25 * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
@@ -201,7 +164,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"INFY","fiscal_year":"FY25","page": sections["infy_fy25"]["statement_pages"]["pnl"],
           "pdf":"infy_fy25.pdf","label":"PnL and BS – Net profit, Equity"}])
 
-    # Q13 dev – ANGELONE FY24 Operating Margin → NOT_APPLICABLE
     add("dev", "ratio_computation",
         "What was Angel One's consolidated operating profit margin for FY2023-24?",
         "NOT_APPLICABLE",
@@ -209,7 +171,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"ANGELONE","fiscal_year":"FY24","page": sections["angelone_fy24"]["statement_pages"]["pnl"],
           "pdf":"angelone_fy24.pdf","label":"Consolidated PnL – sector classification"}])
 
-    # Q14 dev – MOTILALOFS FY25 Operating Margin → NOT_APPLICABLE
     add("dev", "ratio_computation",
         "What was Motilal Oswal Financial Services' consolidated operating profit margin for FY2024-25?",
         "NOT_APPLICABLE",
@@ -217,7 +178,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"MOTILALOFS","fiscal_year":"FY25","page": sections["motilalofs_fy25"]["statement_pages"]["pnl"],
           "pdf":"motilalofs_fy25.pdf","label":"Consolidated PnL – sector note"}])
 
-    # Q15 dev – TCS FY25 Debt-to-Equity
     debt_t25 = m(lkp, "TCS", "FY25", "total_debt")
     eq_t25   = m(lkp, "TCS", "FY25", "total_equity")
     de_t25   = (debt_t25 / eq_t25).quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
@@ -228,7 +188,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"TCS","fiscal_year":"FY25","page": sections["tcs_fy25"]["statement_pages"]["bs"],
           "pdf":"tcs_fy25.pdf","label":"Consolidated BS – Debt and Equity"}])
 
-    # Q16 dev – INFY FY24→FY25 YoY Revenue Growth
     rev_i24 = m(lkp, "INFY", "FY24", "revenue_from_operations")
     rev_i25 = m(lkp, "INFY", "FY25", "revenue_from_operations")
     growth_i = ((rev_i25 - rev_i24) / rev_i24 * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
@@ -241,10 +200,8 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
          {"ticker":"INFY","fiscal_year":"FY24","page": sections["infy_fy24"]["statement_pages"]["pnl"],
           "pdf":"infy_fy24.pdf","label":"PnL – Revenue FY24"}])
 
-    # Q17 test – TCS FY24→FY26 Revenue CAGR
     rev_t24 = m(lkp, "TCS", "FY24", "revenue_from_operations")
     rev_t26 = m(lkp, "TCS", "FY26", "revenue_from_operations")
-    # CAGR over 2 years: (rev26/rev24)^(1/2) - 1
     import math
     cagr_t = (Decimal(str(math.pow(float(rev_t26 / rev_t24), 0.5))) - 1) * 100
     cagr_t = cagr_t.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
@@ -255,7 +212,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"TCS","fiscal_year":"FY24","page": sections["tcs_fy24"]["statement_pages"]["pnl"],"pdf":"tcs_fy24.pdf"},
          {"ticker":"TCS","fiscal_year":"FY26","page": sections["tcs_fy26"]["statement_pages"]["pnl"],"pdf":"tcs_fy26.pdf"}])
 
-    # Q18 test – MOTILALOFS FY24 ROE
     pat_mofs24 = m(lkp, "MOTILALOFS", "FY24", "net_profit")
     eq_mofs24  = m(lkp, "MOTILALOFS", "FY24", "total_equity")
     roe_mofs24 = (pat_mofs24 / eq_mofs24 * 100).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
@@ -266,11 +222,7 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"MOTILALOFS","fiscal_year":"FY24","page": sections["motilalofs_fy24"]["statement_pages"]["pnl"],
           "pdf":"motilalofs_fy24.pdf"}])
 
-    # ═════════════════════════════════════════════════════════════════════════
-    # CATEGORY 3: text_retrieval  (7 questions, grounded in extracted text)
-    # ═════════════════════════════════════════════════════════════════════════
 
-    # Q19 dev – TCS FY24 ERM framework (confirmed in extracted text: p79)
     add("dev", "text_retrieval",
         "According to TCS's FY2023-24 Annual Report, what framework does TCS use for Enterprise Risk Management and what is its primary purpose?",
         "TCS uses its Enterprise Risk Management (ERM) framework to protect the company's business and clients, and to add value for all stakeholders by effectively managing and mitigating risks.",
@@ -278,7 +230,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"TCS","fiscal_year":"FY24","page":79,"pdf":"tcs_fy24.pdf",
           "section":"risk_factors","passage_start":"TCS understands the importance"}])
 
-    # Q20 dev – INFY FY24 Geo-political risk (confirmed: p122)
     add("dev", "text_retrieval",
         "What geo-political and macroeconomic risk does Infosys highlight in its FY2023-24 risk section, and how might it impact the company?",
         "Infosys highlights that unfavourable geo-political, economic or health events may result in business disruptions affecting revenue and profitability. The risk framework also covers supply chain constraints and talent availability.",
@@ -286,7 +237,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"INFY","fiscal_year":"FY24","page":122,"pdf":"infy_fy24.pdf",
           "section":"risk_factors","passage_start":"Geo-political, macroeconomic or health events"}])
 
-    # Q21 dev – MOTILALOFS FY24 MDA Global Economy (confirmed: p49)
     add("dev", "text_retrieval",
         "What was the global GDP growth rate cited in Motilal Oswal Financial Services' FY2023-24 Management Discussion and Analysis?",
         "According to the MD&A, global economic growth declined from 3.5% in 2022 to an estimated 3.1% in 2023.",
@@ -294,7 +244,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"MOTILALOFS","fiscal_year":"FY24","page":49,"pdf":"motilalofs_fy24.pdf",
           "section":"mda","passage_start":"Global economic growth declined from 3.5%"}])
 
-    # Q22 dev – ANGELONE FY25 MDA Global Economy (confirmed: p41)
     add("dev", "text_retrieval",
         "How does Angel One's FY2024-25 MD&A describe the global economic environment in 2024?",
         "Angel One's MD&A states the global economy exhibited resilience amidst mounting challenges of prolonged inflation, elevated interest rates and geopolitical tensions in 2024.",
@@ -302,7 +251,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"ANGELONE","fiscal_year":"FY25","page":41,"pdf":"angelone_fy25.pdf",
           "section":"mda","passage_start":"The global economy exhibited resilience"}])
 
-    # Q23 dev – INFY FY26 AI risk (confirmed: p133)
     add("dev", "text_retrieval",
         "What is the AI-related risk Infosys identifies in its FY2025-26 annual report risk section?",
         "Infosys identifies the risk that if it is unable to transform existing services by leveraging AI and/or scale new AI-first services, it may face commoditisation of its offerings and loss of competitive positioning.",
@@ -310,7 +258,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"INFY","fiscal_year":"FY26","page":133,"pdf":"infy_fy26.pdf",
           "section":"risk_factors","passage_start":"Artificial Intelligence (AI) risks"}])
 
-    # Q24 test – MOTILALOFS FY26 SWOT (confirmed: p64)
     add("test", "text_retrieval",
         "What strengths does Motilal Oswal Financial Services highlight in its SWOT analysis in the FY2025-26 MD&A?",
         "MOFSL's SWOT analysis lists: strong brand name 'Motilal Oswal', experienced top management, integrated financial services provider, and independent and in-depth research capabilities.",
@@ -318,18 +265,13 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         [{"ticker":"MOTILALOFS","fiscal_year":"FY26","page":64,"pdf":"motilalofs_fy26.pdf",
           "section":"risk_factors","passage_start":"Strengths"}])
 
-    # Q25 test – ANGELONE FY26 MDA market performance (grounded in p40)
     add("test", "text_retrieval",
         "How does Angel One's FY2025-26 MD&A describe the performance of Indian capital markets during the year?",
         "Angel One's MD&A states that Indian capital markets entered a phase of democratisation and structural maturity in FY26 marked by healthy retail participation, while Nifty 50 and BSE Sensex posted muted returns of -5.1% and -7.1% respectively and DII ownership in NSE-listed companies reached 16.6%.",
         "Page 40 of angelone_fy26.pdf, MD&A: 'The Indian capital markets entered a phase of democratisation and structural maturity in FY26, marked by healthy retail participation... muted domestic equity market performance of -5.1% and -7.1% for the Nifty 50 and BSE Sensex respectively.'",
         [{"ticker":"ANGELONE","fiscal_year":"FY26","page":40,"pdf":"angelone_fy26.pdf",
           "section":"mda","passage_start":"The Indian capital markets entered"}])
-    # ═════════════════════════════════════════════════════════════════════════
-    # CATEGORY 4: multi_hop_compare  (6 questions)
-    # ═════════════════════════════════════════════════════════════════════════
 
-    # Q26 dev – TCS vs INFY FY24 net margin comparison + narrative reason
     nm_tcs24  = (m(lkp,"TCS","FY24","net_profit") / m(lkp,"TCS","FY24","revenue_from_operations") * 100).quantize(Decimal("0.01"))
     nm_infy24 = (m(lkp,"INFY","FY24","net_profit") / m(lkp,"INFY","FY24","revenue_from_operations") * 100).quantize(Decimal("0.01"))
     add("dev", "multi_hop_compare",
@@ -340,7 +282,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
          {"ticker":"INFY","fiscal_year":"FY24","page": sections["infy_fy24"]["statement_pages"]["pnl"],"pdf":"infy_fy24.pdf","label":"INFY PnL"},
          {"ticker":"TCS","fiscal_year":"FY24","page":69,"pdf":"tcs_fy24.pdf","section":"mda"}])
 
-    # Q27 dev – ANGELONE debt growth + narrative reason (update page & % from Step 1)
     debt_ao24 = m(lkp,"ANGELONE","FY24","total_debt")
     debt_ao26 = m(lkp,"ANGELONE","FY26","total_debt")
     debt_chg  = ((debt_ao26 - debt_ao24) / debt_ao24 * 100).quantize(Decimal("0.1"))
@@ -350,8 +291,7 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
         "Step 1: Read total_debt FY24 and FY26 from CSV. Step 2: Reference the exact MD&A page from Step 1 discussing client funding book / MTF expansion.",
         [{"ticker":"ANGELONE","fiscal_year":"FY24","page": sections["angelone_fy24"]["statement_pages"]["bs"],"pdf":"angelone_fy24.pdf"},
          {"ticker":"ANGELONE","fiscal_year":"FY26","page": sections["angelone_fy26"]["statement_pages"]["bs"],"pdf":"angelone_fy26.pdf"},
-         {"ticker":"ANGELONE","fiscal_year":"FY26","page":42,"pdf":"angelone_fy26.pdf","section":"mda"}])  # <-- set exact PDF & page from Step 1
-    # Q28 dev – INFY FY26 AI risk vs revenue growth
+         {"ticker":"ANGELONE","fiscal_year":"FY26","page":42,"pdf":"angelone_fy26.pdf","section":"mda"}])
     rev_i26 = m(lkp,"INFY","FY26","revenue_from_operations")
     growth_i2 = ((rev_i26 - rev_i25) / rev_i25 * 100).quantize(Decimal("0.01"))
     add("dev", "multi_hop_compare",
@@ -362,7 +302,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
          {"ticker":"INFY","fiscal_year":"FY25","page": sections["infy_fy25"]["statement_pages"]["pnl"],"pdf":"infy_fy25.pdf"},
          {"ticker":"INFY","fiscal_year":"FY26","page":133,"pdf":"infy_fy26.pdf","section":"risk_factors"}])
 
-    # Q29 dev – MOTILALOFS PAT decline FY25→FY26 + narrative context
     pat_mofs25 = m(lkp,"MOTILALOFS","FY25","net_profit")
     pat_m26    = m(lkp,"MOTILALOFS","FY26","net_profit")
     pat_drop   = ((pat_m26 - pat_mofs25) / pat_mofs25 * 100).quantize(Decimal("0.1"))
@@ -374,7 +313,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
          {"ticker":"MOTILALOFS","fiscal_year":"FY26","page": sections["motilalofs_fy26"]["statement_pages"]["pnl"],"pdf":"motilalofs_fy26.pdf"},
          {"ticker":"MOTILALOFS","fiscal_year":"FY26","page":53,"pdf":"motilalofs_fy26.pdf","section":"mda"}])
 
-    # Q30 test – TCS operating profit trend + ERM narrative
     op_t24 = m(lkp,"TCS","FY24","operating_profit")
     op_t25 = m(lkp,"TCS","FY25","operating_profit")
     op_t26 = m(lkp,"TCS","FY26","operating_profit")
@@ -386,7 +324,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
          {"ticker":"TCS","fiscal_year":"FY24","page": sections["tcs_fy24"]["statement_pages"]["pnl"],"pdf":"tcs_fy24.pdf"},
          {"ticker":"TCS","fiscal_year":"FY26","page": sections["tcs_fy26"]["statement_pages"]["pnl"],"pdf":"tcs_fy26.pdf"}])
 
-    # Q31 test – INFY vs TCS FY26 Revenue gap + talent risk
     rev_t26b = m(lkp,"TCS","FY26","revenue_from_operations")
     rev_i26b = m(lkp,"INFY","FY26","revenue_from_operations")
     gap = rev_t26b - rev_i26b
@@ -398,9 +335,6 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
          {"ticker":"INFY","fiscal_year":"FY26","page": sections["infy_fy26"]["statement_pages"]["pnl"],"pdf":"infy_fy26.pdf"},
          {"ticker":"INFY","fiscal_year":"FY24","page":123,"pdf":"infy_fy24.pdf","section":"risk_factors"}])
 
-    # ═════════════════════════════════════════════════════════════════════════
-    # CATEGORY 5: unanswerable  (4 questions)
-    # ═════════════════════════════════════════════════════════════════════════
 
     add("dev", "unanswerable",
         "What was TCS's quarterly revenue for Q1 FY2027?",
@@ -433,16 +367,12 @@ def build_questions(lkp: dict, cfg: dict) -> list[dict]:
     return questions
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Main
-# ─────────────────────────────────────────────────────────────────────────────
 
 def main():
     lkp = load_metrics()
     cfg = load_config()
     questions = build_questions(lkp, cfg)
 
-    # Validate distribution
     by_cat   = {}
     by_split = {"dev": 0, "test": 0}
     for q in questions:
@@ -471,7 +401,6 @@ def main():
     print(f"  Split:      dev={by_split['dev']}, test={by_split['test']}")
     print(f"  Categories: {by_cat}")
 
-    # Validation checks
     errors = []
     if len(questions) != 35:
         errors.append(f"Expected 35 questions, got {len(questions)}")

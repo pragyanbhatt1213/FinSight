@@ -1,15 +1,3 @@
-"""
-Phase 2 Ingestion Script
-========================
-1. Upserts 120 validated rows into financial_metrics.
-2. Extracts text from every section in config/report_sections.yaml
-   (business_overview, mda, risk_factors) plus the three financial-
-   statement pages (pnl, bs, cf) for each of the 12 reports.
-3. Splits into ~900-char overlapping chunks, embeds with
-   BAAI/bge-small-en-v1.5 (384-dim), upserts into document_chunks.
-4. Builds an HNSW cosine index on document_chunks.embedding once
-   all vectors are loaded.
-"""
 
 import csv
 import os
@@ -37,12 +25,9 @@ EMBED_MODEL   = "BAAI/bge-small-en-v1.5"
 CHUNK_SIZE    = 900
 CHUNK_OVERLAP = 150
 EMBED_BATCH   = 64
-MIN_CHUNK_LEN = 80   # skip pages with < 80 chars of extractable text
+MIN_CHUNK_LEN = 80
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step A – financial_metrics
-# ─────────────────────────────────────────────────────────────────────────────
 
 UPSERT_METRIC = """
     INSERT INTO financial_metrics
@@ -67,7 +52,7 @@ def ingest_metrics(conn: psycopg.Connection) -> int:
             try:
                 val = Decimal(raw_val)
             except InvalidOperation:
-                val = None   # "NA" rows → SQL NULL
+                val = None
 
             cur.execute(
                 UPSERT_METRIC,
@@ -88,9 +73,6 @@ def ingest_metrics(conn: psycopg.Connection) -> int:
     return len(rows)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step B – text extraction + chunking
-# ─────────────────────────────────────────────────────────────────────────────
 
 def build_chunks(cfg: dict) -> list[dict]:
     splitter = RecursiveCharacterTextSplitter(
@@ -112,7 +94,6 @@ def build_chunks(cfg: dict) -> list[dict]:
         total_pgs  = len(doc)
         rkey_count = 0
 
-        # ── Narrative sections ────────────────────────────────────────────
         for sec_name, bounds in rcfg["sections"].items():
             sp = bounds["start_page"]
             ep = bounds["end_page"]
@@ -135,7 +116,6 @@ def build_chunks(cfg: dict) -> list[dict]:
                     })
                     rkey_count += 1
 
-        # ── Financial statement pages ─────────────────────────────────────
         for stmt_type, pg in rcfg["statement_pages"].items():
             if not (1 <= pg <= total_pgs):
                 continue
@@ -159,16 +139,12 @@ def build_chunks(cfg: dict) -> list[dict]:
         doc.close()
         report_stats.append((rkey, rkey_count))
 
-    # Print per-report summary
     for rkey, cnt in report_stats:
         print(f"    {rkey:<26} → {cnt:>4} chunks")
 
     return all_chunks
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step C – embed + upsert
-# ─────────────────────────────────────────────────────────────────────────────
 
 UPSERT_CHUNK = """
     INSERT INTO document_chunks
@@ -220,20 +196,11 @@ def ingest_chunks(
     return len(chunks)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step D – HNSW index
-# ─────────────────────────────────────────────────────────────────────────────
 
 def build_hnsw_index(conn: psycopg.Connection) -> None:
-    """
-    Build HNSW cosine index after all vectors are loaded.
-    Uses m=16, ef_construction=64 (good balance of recall vs build time).
-    PostgreSQL requires SET maintenance_work_mem before CREATE INDEX for HNSW.
-    """
     print("\n  Building HNSW cosine index on document_chunks.embedding ...")
     with conn.cursor() as cur:
         cur.execute("SET maintenance_work_mem = '512MB';")
-        # Drop any stale index from a previous run
         cur.execute(
             "DROP INDEX IF EXISTS idx_chunks_embedding;"
         )
@@ -249,9 +216,6 @@ def build_hnsw_index(conn: psycopg.Connection) -> None:
     print("  HNSW index created.")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Step E – verify
-# ─────────────────────────────────────────────────────────────────────────────
 
 def verify(conn: psycopg.Connection) -> None:
     with conn.cursor() as cur:
@@ -269,7 +233,6 @@ def verify(conn: psycopg.Connection) -> None:
         )
         breakdown = cur.fetchall()
 
-        # Quick semantic test: nearest neighbours for a sample query
         sample_query = "What is TCS revenue from operations FY2024?"
         register_vector(conn)
 
@@ -284,7 +247,6 @@ def verify(conn: psycopg.Connection) -> None:
     for ticker, fy, cnt in breakdown:
         print(f"  {ticker:<14} {fy:<6} {cnt:>8}")
 
-    # Verify HNSW index exists
     with conn.cursor() as cur:
         cur.execute(
             "SELECT indexname, indexdef "
@@ -299,9 +261,6 @@ def verify(conn: psycopg.Connection) -> None:
         print("\n  HNSW index : NOT FOUND ✗")
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Main
-# ─────────────────────────────────────────────────────────────────────────────
 
 def main() -> None:
     cfg = yaml.safe_load(YAML_PATH.read_text(encoding="utf-8"))
@@ -310,27 +269,22 @@ def main() -> None:
     with psycopg.connect(DB_DSN) as conn:
         register_vector(conn)
 
-        # ── A. Metrics ───────────────────────────────────────────────────
         print("\n[A] Ingesting financial_metrics ...")
         ingest_metrics(conn)
 
-        # ── B. Build chunks ──────────────────────────────────────────────
         print("\n[B] Extracting + chunking text from 12 PDFs ...")
         chunks = build_chunks(cfg)
         print(f"\n  Total chunks built: {len(chunks)}")
 
-        # ── C. Load model + embed + upsert ───────────────────────────────
         print(f"\n[C] Loading embedding model: {EMBED_MODEL}")
         model = SentenceTransformer(EMBED_MODEL)
         print(f"  Embedding dimension: {model.get_sentence_embedding_dimension()}")
         n_chunks = ingest_chunks(conn, chunks, model)
         print(f"  ✓ Upserted {n_chunks} chunks into document_chunks")
 
-        # ── D. HNSW index ────────────────────────────────────────────────
         print("\n[D] Building HNSW index ...")
         build_hnsw_index(conn)
 
-        # ── E. Verify ────────────────────────────────────────────────────
         verify(conn)
 
     print("\n  Phase 2 ingestion complete ✓")
